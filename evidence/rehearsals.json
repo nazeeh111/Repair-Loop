@@ -1,0 +1,1244 @@
+[
+  {
+    "before": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "candidate": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+    "checks": {
+      "fresh": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "4cca52d2f53b542abe5a6249af53b21b49e9e02171fa21598288b93b40e4cc08",
+              "response": "69694e383ccbb977b26231690af9aad984fba2f0aca047cbb9a97b9a821f284f",
+              "retrieved": 2,
+              "trace": "cca0ec6b23b82a92533e3256277fc91b0c32c5e1fb234b84703f490cce3a1a58"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "4cca52d2f53b542abe5a6249af53b21b49e9e02171fa21598288b93b40e4cc08",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          },
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "e4fbe4472489d641363c5b349e3fc124ed5b969958a6e721e742272952602c76",
+              "response": "b3179efdb4a9b692f14f005b497a1c0c3cf06885cf0f4c5d641cdcb95b7237d7",
+              "retrieved": 2,
+              "trace": "435eb486986680e4a1286cca4901092b1d8e5d763e7b8940862cd9113a0c9ff9"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "e4fbe4472489d641363c5b349e3fc124ed5b969958a6e721e742272952602c76",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "incident": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "f4c5928325b581508a34b3abe5ec4c8514af87a975ddca91c556a65be2e06dc4",
+              "response": "3f2184a9f1f70ea3d24d1a18ac02aa54362166522a60dddc4b8e2e2df960acb1",
+              "retrieved": 2,
+              "trace": "4fcb32145ddccea71c670d22729e37ea9fd6bc88f002d5dd185e87ab64f1ad24"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "f4c5928325b581508a34b3abe5ec4c8514af87a975ddca91c556a65be2e06dc4",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "later": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "f47f5f2e8b82f8583d6a09674dd520565fec1307509f0660b5f8e36291299294",
+              "response": "a7298720a1056dabcdb1ac8269fde003481310980990e9895a750ccb565b8daf",
+              "retrieved": 2,
+              "trace": "dee3947cbdb332252de4d9f1b731b4417e146c7874ef0b7472efa35586717055"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "f47f5f2e8b82f8583d6a09674dd520565fec1307509f0660b5f8e36291299294",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "protected": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 2,
+              "trace": "09b01fb8a43a31d556753d031b47f0f58e180b369c096cee03c6af5d08939dc5"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 2,
+              "trace": "fca268eb6d5dcd1ae52058ec828bdde228a7e597dffa280173858d976c4eb516"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            }
+          }
+        ]
+      }
+    },
+    "diagnosis": "candidate truncation",
+    "diff": "--- active.json\n+++ candidate.json\n@@ -2,5 +2,5 @@\n   \"code.argument\": \"key\",\n   \"prompt\": \"Search with the complete question.\",\n-  \"retrieval.depth\": 1,\n+  \"retrieval.depth\": 2,\n   \"retrieval.rank\": \"overlap\",\n   \"retrieval.tokens\": \"space\",\n",
+    "new_request": "21:35",
+    "patch": {
+      "retrieval.depth": 2
+    },
+    "probe": {
+      "code.argument": false,
+      "retrieval.depth": true
+    },
+    "repeat": 1,
+    "restored": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "scenario": "retrieval"
+  },
+  {
+    "before": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "candidate": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+    "checks": {
+      "fresh": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "0f68f31a257db92f65450e28ced6129f1b4b58efae5cea44974c00787ad8b764",
+              "response": "69694e383ccbb977b26231690af9aad984fba2f0aca047cbb9a97b9a821f284f",
+              "retrieved": 1,
+              "trace": "c365d697b42d2081842cdefde0d991b667aa91892c2d4d53d215478c5bd3389d"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "0f68f31a257db92f65450e28ced6129f1b4b58efae5cea44974c00787ad8b764",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "108ee5de6555cea1134edb2004ca2dbb42b4df414f4684a8101423984c8d8064"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "4f0e2b69e0554ef6e4737356cbe5bbb9372d6009fd8da3a9c0506d62daaa7db7",
+              "response": "b3179efdb4a9b692f14f005b497a1c0c3cf06885cf0f4c5d641cdcb95b7237d7",
+              "retrieved": 1,
+              "trace": "32ab2e89e7a9706224a76cd66ff2c20b96317f0d8774c5a4319387e7b06e1c7a"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "4f0e2b69e0554ef6e4737356cbe5bbb9372d6009fd8da3a9c0506d62daaa7db7",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "24518ce18303e6e5b8529ab3151d6bf0f6c12ab11a1463521f660c0721f1d33f"
+            }
+          }
+        ]
+      },
+      "incident": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "16a84f7ad2c6fb4ff2c1632d24cf381eed38a4abfd083acc017be1fea2ff23c4",
+              "response": "3f2184a9f1f70ea3d24d1a18ac02aa54362166522a60dddc4b8e2e2df960acb1",
+              "retrieved": 1,
+              "trace": "72720f58a76c1e841518eaf1dc0b440f6730661e699d340b52d73ada36298841"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "16a84f7ad2c6fb4ff2c1632d24cf381eed38a4abfd083acc017be1fea2ff23c4",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "c4f8730d357ff7206952a79df73d55dffb0085f830759d3fc394e7adc530e66f"
+            }
+          }
+        ]
+      },
+      "later": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "205ceeb33c411d6795ab1cabac3954d3708bbb3860f9c6e323b33095a37e5099",
+              "response": "a7298720a1056dabcdb1ac8269fde003481310980990e9895a750ccb565b8daf",
+              "retrieved": 1,
+              "trace": "9cd20285f4164ea2139af7ebe0b27d30f48a548633cc36a4e59c91130725abb2"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "205ceeb33c411d6795ab1cabac3954d3708bbb3860f9c6e323b33095a37e5099",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "be450ce82eafb2402fcd689e626d7de06f444d63b5269e96063199ffd721c317"
+            }
+          }
+        ]
+      },
+      "protected": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            }
+          }
+        ]
+      }
+    },
+    "diagnosis": "argument encoding",
+    "diff": "--- active.json\n+++ candidate.json\n@@ -1,4 +1,4 @@\n {\n-  \"code.argument\": \"key\",\n+  \"code.argument\": \"unquote(key)\",\n   \"prompt\": \"Search with the complete question.\",\n   \"retrieval.depth\": 1,\n",
+    "new_request": "21:35",
+    "patch": {
+      "code.argument": "unquote(key)"
+    },
+    "probe": {
+      "code.argument": true,
+      "retrieval.depth": false
+    },
+    "repeat": 1,
+    "restored": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "scenario": "tool"
+  },
+  {
+    "before": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "candidate": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+    "checks": {
+      "fresh": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "4cca52d2f53b542abe5a6249af53b21b49e9e02171fa21598288b93b40e4cc08",
+              "response": "69694e383ccbb977b26231690af9aad984fba2f0aca047cbb9a97b9a821f284f",
+              "retrieved": 2,
+              "trace": "cca0ec6b23b82a92533e3256277fc91b0c32c5e1fb234b84703f490cce3a1a58"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "4cca52d2f53b542abe5a6249af53b21b49e9e02171fa21598288b93b40e4cc08",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          },
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "e4fbe4472489d641363c5b349e3fc124ed5b969958a6e721e742272952602c76",
+              "response": "b3179efdb4a9b692f14f005b497a1c0c3cf06885cf0f4c5d641cdcb95b7237d7",
+              "retrieved": 2,
+              "trace": "435eb486986680e4a1286cca4901092b1d8e5d763e7b8940862cd9113a0c9ff9"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "e4fbe4472489d641363c5b349e3fc124ed5b969958a6e721e742272952602c76",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "incident": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "f4c5928325b581508a34b3abe5ec4c8514af87a975ddca91c556a65be2e06dc4",
+              "response": "3f2184a9f1f70ea3d24d1a18ac02aa54362166522a60dddc4b8e2e2df960acb1",
+              "retrieved": 2,
+              "trace": "4fcb32145ddccea71c670d22729e37ea9fd6bc88f002d5dd185e87ab64f1ad24"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "f4c5928325b581508a34b3abe5ec4c8514af87a975ddca91c556a65be2e06dc4",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "later": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "f47f5f2e8b82f8583d6a09674dd520565fec1307509f0660b5f8e36291299294",
+              "response": "a7298720a1056dabcdb1ac8269fde003481310980990e9895a750ccb565b8daf",
+              "retrieved": 2,
+              "trace": "dee3947cbdb332252de4d9f1b731b4417e146c7874ef0b7472efa35586717055"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "f47f5f2e8b82f8583d6a09674dd520565fec1307509f0660b5f8e36291299294",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "protected": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 2,
+              "trace": "09b01fb8a43a31d556753d031b47f0f58e180b369c096cee03c6af5d08939dc5"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 2,
+              "trace": "fca268eb6d5dcd1ae52058ec828bdde228a7e597dffa280173858d976c4eb516"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            }
+          }
+        ]
+      }
+    },
+    "diagnosis": "candidate truncation",
+    "diff": "--- active.json\n+++ candidate.json\n@@ -2,5 +2,5 @@\n   \"code.argument\": \"key\",\n   \"prompt\": \"Search with the complete question.\",\n-  \"retrieval.depth\": 1,\n+  \"retrieval.depth\": 2,\n   \"retrieval.rank\": \"overlap\",\n   \"retrieval.tokens\": \"space\",\n",
+    "new_request": "21:35",
+    "patch": {
+      "retrieval.depth": 2
+    },
+    "probe": {
+      "code.argument": false,
+      "retrieval.depth": true
+    },
+    "repeat": 2,
+    "restored": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "scenario": "retrieval"
+  },
+  {
+    "before": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "candidate": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+    "checks": {
+      "fresh": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "0f68f31a257db92f65450e28ced6129f1b4b58efae5cea44974c00787ad8b764",
+              "response": "69694e383ccbb977b26231690af9aad984fba2f0aca047cbb9a97b9a821f284f",
+              "retrieved": 1,
+              "trace": "c365d697b42d2081842cdefde0d991b667aa91892c2d4d53d215478c5bd3389d"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "0f68f31a257db92f65450e28ced6129f1b4b58efae5cea44974c00787ad8b764",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "108ee5de6555cea1134edb2004ca2dbb42b4df414f4684a8101423984c8d8064"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "4f0e2b69e0554ef6e4737356cbe5bbb9372d6009fd8da3a9c0506d62daaa7db7",
+              "response": "b3179efdb4a9b692f14f005b497a1c0c3cf06885cf0f4c5d641cdcb95b7237d7",
+              "retrieved": 1,
+              "trace": "32ab2e89e7a9706224a76cd66ff2c20b96317f0d8774c5a4319387e7b06e1c7a"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "4f0e2b69e0554ef6e4737356cbe5bbb9372d6009fd8da3a9c0506d62daaa7db7",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "24518ce18303e6e5b8529ab3151d6bf0f6c12ab11a1463521f660c0721f1d33f"
+            }
+          }
+        ]
+      },
+      "incident": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "16a84f7ad2c6fb4ff2c1632d24cf381eed38a4abfd083acc017be1fea2ff23c4",
+              "response": "3f2184a9f1f70ea3d24d1a18ac02aa54362166522a60dddc4b8e2e2df960acb1",
+              "retrieved": 1,
+              "trace": "72720f58a76c1e841518eaf1dc0b440f6730661e699d340b52d73ada36298841"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "16a84f7ad2c6fb4ff2c1632d24cf381eed38a4abfd083acc017be1fea2ff23c4",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "c4f8730d357ff7206952a79df73d55dffb0085f830759d3fc394e7adc530e66f"
+            }
+          }
+        ]
+      },
+      "later": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "205ceeb33c411d6795ab1cabac3954d3708bbb3860f9c6e323b33095a37e5099",
+              "response": "a7298720a1056dabcdb1ac8269fde003481310980990e9895a750ccb565b8daf",
+              "retrieved": 1,
+              "trace": "9cd20285f4164ea2139af7ebe0b27d30f48a548633cc36a4e59c91130725abb2"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "205ceeb33c411d6795ab1cabac3954d3708bbb3860f9c6e323b33095a37e5099",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "be450ce82eafb2402fcd689e626d7de06f444d63b5269e96063199ffd721c317"
+            }
+          }
+        ]
+      },
+      "protected": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            }
+          }
+        ]
+      }
+    },
+    "diagnosis": "argument encoding",
+    "diff": "--- active.json\n+++ candidate.json\n@@ -1,4 +1,4 @@\n {\n-  \"code.argument\": \"key\",\n+  \"code.argument\": \"unquote(key)\",\n   \"prompt\": \"Search with the complete question.\",\n   \"retrieval.depth\": 1,\n",
+    "new_request": "21:35",
+    "patch": {
+      "code.argument": "unquote(key)"
+    },
+    "probe": {
+      "code.argument": true,
+      "retrieval.depth": false
+    },
+    "repeat": 2,
+    "restored": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "scenario": "tool"
+  },
+  {
+    "before": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "candidate": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+    "checks": {
+      "fresh": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "4cca52d2f53b542abe5a6249af53b21b49e9e02171fa21598288b93b40e4cc08",
+              "response": "69694e383ccbb977b26231690af9aad984fba2f0aca047cbb9a97b9a821f284f",
+              "retrieved": 2,
+              "trace": "cca0ec6b23b82a92533e3256277fc91b0c32c5e1fb234b84703f490cce3a1a58"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "4cca52d2f53b542abe5a6249af53b21b49e9e02171fa21598288b93b40e4cc08",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          },
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "e4fbe4472489d641363c5b349e3fc124ed5b969958a6e721e742272952602c76",
+              "response": "b3179efdb4a9b692f14f005b497a1c0c3cf06885cf0f4c5d641cdcb95b7237d7",
+              "retrieved": 2,
+              "trace": "435eb486986680e4a1286cca4901092b1d8e5d763e7b8940862cd9113a0c9ff9"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "e4fbe4472489d641363c5b349e3fc124ed5b969958a6e721e742272952602c76",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "incident": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "f4c5928325b581508a34b3abe5ec4c8514af87a975ddca91c556a65be2e06dc4",
+              "response": "3f2184a9f1f70ea3d24d1a18ac02aa54362166522a60dddc4b8e2e2df960acb1",
+              "retrieved": 2,
+              "trace": "4fcb32145ddccea71c670d22729e37ea9fd6bc88f002d5dd185e87ab64f1ad24"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "f4c5928325b581508a34b3abe5ec4c8514af87a975ddca91c556a65be2e06dc4",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "later": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 2,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "f47f5f2e8b82f8583d6a09674dd520565fec1307509f0660b5f8e36291299294",
+              "response": "a7298720a1056dabcdb1ac8269fde003481310980990e9895a750ccb565b8daf",
+              "retrieved": 2,
+              "trace": "dee3947cbdb332252de4d9f1b731b4417e146c7874ef0b7472efa35586717055"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "f47f5f2e8b82f8583d6a09674dd520565fec1307509f0660b5f8e36291299294",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "df5057a2ef0496b7af27aa765ef04dc72a2f3f834e0e6d1e9d38c8d7f47e72c3"
+            }
+          }
+        ]
+      },
+      "protected": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 2,
+              "trace": "09b01fb8a43a31d556753d031b47f0f58e180b369c096cee03c6af5d08939dc5"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "dfa3611608d2e2c91ee6ca060216f2b74521d180ca78496ca03e6df530b66faf",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 2,
+              "trace": "fca268eb6d5dcd1ae52058ec828bdde228a7e597dffa280173858d976c4eb516"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            }
+          }
+        ]
+      }
+    },
+    "diagnosis": "candidate truncation",
+    "diff": "--- active.json\n+++ candidate.json\n@@ -2,5 +2,5 @@\n   \"code.argument\": \"key\",\n   \"prompt\": \"Search with the complete question.\",\n-  \"retrieval.depth\": 1,\n+  \"retrieval.depth\": 2,\n   \"retrieval.rank\": \"overlap\",\n   \"retrieval.tokens\": \"space\",\n",
+    "new_request": "21:35",
+    "patch": {
+      "retrieval.depth": 2
+    },
+    "probe": {
+      "code.argument": false,
+      "retrieval.depth": true
+    },
+    "repeat": 3,
+    "restored": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "scenario": "retrieval"
+  },
+  {
+    "before": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "candidate": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+    "checks": {
+      "fresh": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "0f68f31a257db92f65450e28ced6129f1b4b58efae5cea44974c00787ad8b764",
+              "response": "69694e383ccbb977b26231690af9aad984fba2f0aca047cbb9a97b9a821f284f",
+              "retrieved": 1,
+              "trace": "c365d697b42d2081842cdefde0d991b667aa91892c2d4d53d215478c5bd3389d"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "0f68f31a257db92f65450e28ced6129f1b4b58efae5cea44974c00787ad8b764",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "108ee5de6555cea1134edb2004ca2dbb42b4df414f4684a8101423984c8d8064"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "4f0e2b69e0554ef6e4737356cbe5bbb9372d6009fd8da3a9c0506d62daaa7db7",
+              "response": "b3179efdb4a9b692f14f005b497a1c0c3cf06885cf0f4c5d641cdcb95b7237d7",
+              "retrieved": 1,
+              "trace": "32ab2e89e7a9706224a76cd66ff2c20b96317f0d8774c5a4319387e7b06e1c7a"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "4f0e2b69e0554ef6e4737356cbe5bbb9372d6009fd8da3a9c0506d62daaa7db7",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "24518ce18303e6e5b8529ab3151d6bf0f6c12ab11a1463521f660c0721f1d33f"
+            }
+          }
+        ]
+      },
+      "incident": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "16a84f7ad2c6fb4ff2c1632d24cf381eed38a4abfd083acc017be1fea2ff23c4",
+              "response": "3f2184a9f1f70ea3d24d1a18ac02aa54362166522a60dddc4b8e2e2df960acb1",
+              "retrieved": 1,
+              "trace": "72720f58a76c1e841518eaf1dc0b440f6730661e699d340b52d73ada36298841"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "16a84f7ad2c6fb4ff2c1632d24cf381eed38a4abfd083acc017be1fea2ff23c4",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "c4f8730d357ff7206952a79df73d55dffb0085f830759d3fc394e7adc530e66f"
+            }
+          }
+        ]
+      },
+      "later": {
+        "after": {
+          "n": 1,
+          "pass": true,
+          "passed": 1
+        },
+        "before": {
+          "n": 1,
+          "pass": false,
+          "passed": 0
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "205ceeb33c411d6795ab1cabac3954d3708bbb3860f9c6e323b33095a37e5099",
+              "response": "a7298720a1056dabcdb1ac8269fde003481310980990e9895a750ccb565b8daf",
+              "retrieved": 1,
+              "trace": "9cd20285f4164ea2139af7ebe0b27d30f48a548633cc36a4e59c91130725abb2"
+            },
+            "before": {
+              "calls": 1,
+              "miss": true,
+              "pass": false,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "205ceeb33c411d6795ab1cabac3954d3708bbb3860f9c6e323b33095a37e5099",
+              "response": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "retrieved": 1,
+              "trace": "be450ce82eafb2402fcd689e626d7de06f444d63b5269e96063199ffd721c317"
+            }
+          }
+        ]
+      },
+      "protected": {
+        "after": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "before": {
+          "n": 2,
+          "pass": true,
+          "passed": 2
+        },
+        "rows": [
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "c57c12c801145fc5c32e9cdbc9ce9f2f54319edd5e1b10b9f013a043ec8e56b2",
+              "response": "aa8f0856155340c16a3b5968e0443ecbd2cddd1d37403698fa71d07a9234494c",
+              "retrieved": 1,
+              "trace": "0e210521dfe87246fc751908a9c4e669ac0d7772109e3441a2710a58181d4c79"
+            }
+          },
+          {
+            "after": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "b44b7623165510445c63f7a2674acb20f5144aebc86eff54c71c4ae26c210a9b",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            },
+            "before": {
+              "calls": 1,
+              "miss": false,
+              "pass": true,
+              "release": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+              "request": "2bd551f050066c7e6f45fa36c14b93ab59789834ba779ca7c36e1cbc33c8b95a",
+              "response": "05e2cea6ac274252fccb863a378e1906f518041ea746fa355f1206a2f82cf5fe",
+              "retrieved": 1,
+              "trace": "feb74b675573374da7fc93629fd13c86f0930c610b0235080766ad6e16f6cdc1"
+            }
+          }
+        ]
+      }
+    },
+    "diagnosis": "argument encoding",
+    "diff": "--- active.json\n+++ candidate.json\n@@ -1,4 +1,4 @@\n {\n-  \"code.argument\": \"key\",\n+  \"code.argument\": \"unquote(key)\",\n   \"prompt\": \"Search with the complete question.\",\n   \"retrieval.depth\": 1,\n",
+    "new_request": "21:35",
+    "patch": {
+      "code.argument": "unquote(key)"
+    },
+    "probe": {
+      "code.argument": true,
+      "retrieval.depth": false
+    },
+    "repeat": 3,
+    "restored": "410ea109275a910a6889d0987e4a9b0f6eaabbe69fd7e63048a73bdaa3e84881",
+    "scenario": "tool"
+  }
+]

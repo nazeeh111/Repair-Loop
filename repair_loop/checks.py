@@ -64,8 +64,8 @@ def validate_observation(trace):
     return trace
 
 
-def isolated(data, config):
-    payload = canonical({"config": configuration(config), "request": request(data)})
+def isolated(data, config, *, cache=None):
+    payload = canonical({"config": configuration(config), "request": request(data), "cache": cache})
     with tempfile.TemporaryDirectory(prefix="trial-") as directory:
         try:
             process = subprocess.run(
@@ -80,7 +80,7 @@ def isolated(data, config):
                 cwd=directory,
                 env={},
                 capture_output=True,
-                timeout=8,
+                timeout=30,
                 check=True,
                 close_fds=True,
             )

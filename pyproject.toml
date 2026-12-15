@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,6 +11,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+otlp = ["opentelemetry-proto>=1.35,<2"]
+
 [project.scripts]
 repair-loop = "repair_loop.cli:main"
 
@@ -19,6 +22,7 @@ Repository = "https://github.com/nazeeh111/Repair-Loop"
 
 [tool.setuptools]
 packages = ["repair_loop"]
+include-package-data = false
 
 [tool.setuptools.package-data]
 repair_loop = ["static/*"]

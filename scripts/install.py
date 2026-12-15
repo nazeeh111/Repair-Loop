@@ -36,7 +36,7 @@ def main():
         f.write(
             "exec "
             + shlex.quote(sys.executable)
-            + " -I -S -B -c "
+            + " -I -B -c "
             + shlex.quote(
                 "import sys;sys.path.insert(0,sys.argv.pop(1));from repair_loop.cli import main;sys.exit(main())"
             )

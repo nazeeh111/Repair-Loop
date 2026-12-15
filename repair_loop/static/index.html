@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Repair Loop · Incident review</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 16h5c7 0 5-10 12-10h5m-4-4 4 4-4 4M9 16c7 0 5 10 12 10a5 5 0 0 0 0-10h-2"/>
+      <circle cx="4" cy="16" r="2" fill="white"/><circle cx="18" cy="16" r="2" fill="white"/>
+    </svg> Repair Loop
+  </div>
+  <div class="crumb"><span>Workbench</span><span aria-hidden="true">/</span><strong id="scope">Local replay</strong></div>
+  <div class="mode" id="mode"></div>
+</header>
+<div class="layout">
+<aside>
+  <div class="small" id="listname">Incidents</div>
+  <nav aria-label="Incidents" id="projects"></nav>
+  <div class="foot">
+    <strong>Replay only</strong>
+    <p id="bound">Tests leave the live application unchanged</p>
+  </div>
+</aside>
+<main id="workspace">
+  <p role="status" id="notice" hidden></p>
+  <form id="auth" hidden>
+    <h1>Open the workbench</h1>
+    <label for="token">Local operator token</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <button class="primary">Continue</button>
+  </form>
+  <div id="page" aria-live="polite"><p>Reading the local journal…</p></div>
+  <noscript>This viewer needs JavaScript. The command line also prints the complete evidence.</noscript>
+</main>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>

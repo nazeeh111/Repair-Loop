@@ -57,15 +57,22 @@ class Ledger:
         require(self.path.is_file() and self.policy.is_file(), "initialize this workspace first")
 
     @classmethod
-    def create(cls, root, config, grant):
+    def create(cls, root, config, grant, bank=None):
         validate_grant(grant)
         configuration(config)
+        if bank is not None:
+            from .knowledge import validate
+
+            validate(bank)
         root = Path(root)
         root.mkdir(mode=0o700, parents=True, exist_ok=True)
         require(not root.is_symlink() and not any(root.iterdir()), "workspace must be new or empty")
         os.chmod(root, 0o700)
         with (root / "grant.json").open("x") as f:
             f.write(canonical(grant) + "\n")
+        if bank is not None:
+            with (root / "knowledge.json").open("x") as f:
+                f.write(canonical(bank) + "\n")
         path = root / "history.sqlite3"
         path.touch(mode=0o600, exist_ok=False)
         obj = cls(root)
@@ -171,6 +178,49 @@ class Ledger:
             require(hit == values[2:], "concurrent checks disagreed")
         return result
 
+    @staticmethod
+    def exposure_table(db):
+        db.execute("CREATE TABLE IF NOT EXISTS public_inputs(request TEXT PRIMARY KEY)")
+
+    def expose(self, requests):
+        with self.transaction() as db:
+            self.exposure_table(db)
+            db.executemany(
+                "INSERT OR IGNORE INTO public_inputs VALUES(?)",
+                [(fingerprint(r),) for r in requests],
+            )
+
+    @staticmethod
+    def assert_fresh(db, requests):
+        Ledger.exposure_table(db)
+        for request in requests:
+            require(
+                not db.execute(
+                    "SELECT 1 FROM public_inputs WHERE request=?", (request,)
+                ).fetchone(),
+                "proposal input cannot count as fresh",
+            )
+
+    def lock_verification(self, head, candidate, fresh):
+        """A fresh or later request cannot be shopped across candidates in this journal."""
+        with self.transaction() as db:
+            require(self._history(db)[-1]["hash"] == head, "stale evidence")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS held(request TEXT PRIMARY KEY, candidate TEXT NOT NULL)"
+            )
+            self.assert_fresh(db, fresh)
+            for request in fresh:
+                db.execute(
+                    "INSERT OR IGNORE INTO held VALUES(?,?)",
+                    (fingerprint(request), fingerprint(candidate)),
+                )
+                locked = db.execute(
+                    "SELECT candidate FROM held WHERE request=?", (request,)
+                ).fetchone()
+                require(
+                    locked == (candidate,), "fresh request was already tested on another candidate"
+                )
+
     def save(self, report):
         key = digest(report)
         with self.transaction() as db:
@@ -209,9 +259,26 @@ class Ledger:
                 report["verdict"] == "verified" and report["diagnosis"]["status"] == "separated",
                 "evidence insufficient",
             )
+            self.assert_fresh(db, report["held"])
             config = apply(head["config"], report["diagnosis"]["patch"], grant["edit"])
+            from .knowledge import key as prior_key
+
+            require(context.get("prior") == prior_key(self), "prior evidence changed")
             require(report["candidate"] == digest(config), "candidate changed")
             return self._append(db, head, config, "promote", key, grant)
+
+    @staticmethod
+    def lineage(history):
+        """Reconstruct the active chain. A rollback consumes only its current tip."""
+        lineage = []
+        for row in history:
+            if row["kind"] == "rollback":
+                require(len(lineage) > 1, "invalid rollback history")
+                lineage.pop()
+                require(lineage[-1]["release"] == row["release"], "rollback target mismatch")
+            else:
+                lineage.append(row)
+        return lineage
 
     def rollback(self, expected_head):
         with self.transaction() as db:
@@ -227,10 +294,12 @@ class Ledger:
                 "rollback outside grant",
             )
             require(
-                expected_head == head["hash"] and head["kind"] == "promote",
+                expected_head == head["hash"] and len(self.lineage(history)) > 1,
                 "no matching release to undo",
             )
-            return self._append(db, head, history[-2]["config"], "rollback", expected_head, grant)
+            return self._append(
+                db, head, self.lineage(history)[-2]["config"], "rollback", expected_head, grant
+            )
 
     def reserve(self, effect):
         """Write intent before I/O. Any unresolved row blocks blind redelivery."""

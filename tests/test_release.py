@@ -25,15 +25,17 @@ class Releases(unittest.TestCase):
     def test_interrupted_then_released_and_rolled_back(self):
         calls = []
 
-        def fail_once(data, cfg):
+        def fail_once(data, cfg, **kwargs):
             calls.append(cfg)
             if len(calls) == 3:
                 raise InterruptedError
-            return isolated(data, cfg)
+            return isolated(data, cfg, **kwargs)
 
-        with patch("repair_loop.loop.isolated", side_effect=fail_once):
-            with self.assertRaises(InterruptedError):
-                investigate(self.store, self.suite, self.trace)
+        with (
+            patch("repair_loop.loop.isolated", side_effect=fail_once),
+            self.assertRaises(InterruptedError),
+        ):
+            investigate(self.store, self.suite, self.trace)
         self.assertEqual(len(self.store.history()), 1)
         with patch("repair_loop.loop.isolated", wraps=isolated) as runner:
             report = investigate(self.store, self.suite, self.trace)
@@ -53,9 +55,8 @@ class Releases(unittest.TestCase):
                 changed[group][0]["expected"] = "unavailable"
             with self.assertRaises(Refusal):
                 promote(self.store, changed, self.trace, key)
-        with patch("repair_loop.loop.revision", return_value="new"):
-            with self.assertRaises(Refusal):
-                promote(self.store, self.suite, self.trace, key)
+        with patch("repair_loop.loop.revision", return_value="new"), self.assertRaises(Refusal):
+            promote(self.store, self.suite, self.trace, key)
         self.store.policy.write_text(canonical(self.grant | {"promote": False}))
         with self.assertRaises(Refusal):
             promote(self.store, self.suite, self.trace, key)

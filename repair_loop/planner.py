@@ -7,7 +7,7 @@ from difflib import SequenceMatcher
 from typing import Protocol
 from urllib.parse import unquote
 
-from .application import CAUSE, CHOICES, EXPAND, FOCUS, KEY, QUERY, REF, apply
+from .application import CAUSE, CHOICES, EXPAND, FOCUS, KEY, QUERY, REF, apply, transform
 from .core import canonical, digest, fields, require
 
 
@@ -63,6 +63,17 @@ def features(case):
             observation += ["lower"]
         if value.isupper():
             observation += ["upper"]
+    goals = {k for page in data["pages"] for k, v in page.items() if v == case["expected"]}
+    if any(c["argument"] in goals for c in trace["calls"]):
+        observation.append("target-key")
+    if any(
+        data["documents"][i]["key"] in goals
+        for i in trace["ranking"]
+        if i not in trace["retrieved"]
+    ):
+        observation.append("target-below-cut")
+    if any(data["documents"][i]["ref"] in goals for i in trace["retrieved"]):
+        observation.append("target-reference")
     return sorted(set(observation))
 
 
@@ -92,6 +103,33 @@ def local(case, bank=()):
     flags = set(features(case))
     weights = prior(case, bank)
     hints = []
+    # Backward slice from the visible target into recorded page and key positions.
+    pages = case["input"]["pages"]
+    goals = {k for page in pages for k, v in page.items() if v == case["expected"]}
+    trace = case["execution"]["trace"]
+    if "target-key" in flags:
+        n = next((i for i, page in enumerate(pages, 1) if goals.intersection(page)), 1)
+        hints += [("tool.pages", v) for v in (2, 4) if v >= n]
+    if "target-below-cut" in flags and "miss" in flags:
+        n = next(
+            i
+            for i, j in enumerate(trace["ranking"], 1)
+            if case["input"]["documents"][j]["key"] in goals
+        )
+        hints += [("retrieval.depth", v) for v in (2, 4, 8) if v >= n]
+    for call in trace["calls"]:
+        hints += [op for op in CHOICES["code.argument"] if transform(call["argument"], op) in goals]
+    if "target-reference" in flags:
+        hints.append(REF)
+    if "wrong" in flags:
+        hints.extend(["exact", FOCUS, "idf"])
+    if "empty" in flags:
+        if "unicode" in flags:
+            hints.append("fold")
+        if "punct" in flags:
+            hints.append("words")
+        if "aliases" in flags:
+            hints.append(EXPAND)
     if "spaces" in flags:
         hints.append("strip(key)")
     if "escaped" in flags:
@@ -176,6 +214,26 @@ def diagnose(case, probe, budget, provider=local):
     one tested field rescues the incident, the automatic release must abstain.
     """
     actions = distinct_first(check_order(case, provider(case)))
+    # A key may be obtainable by both a schema change and a decoding edit.
+    # Test those concrete rivals before declaring a separating contrast.
+    data = case["input"]
+    target = {k for page in data["pages"] for k, v in page.items() if v == case["expected"]}
+    plausible = []
+    for proposed in case["actions"]:
+        for call in case["execution"]["trace"]["calls"]:
+            doc = data["documents"][call["document"]]
+            if "skill" in proposed:
+                key = doc["key" if proposed["skill"] == KEY else "ref"]
+                if transform(key, case["config"]["code.argument"]) in target:
+                    plausible.append(proposed)
+                    break
+            if "code.argument" in proposed:
+                key = doc["key" if case["config"]["skill"] == KEY else "ref"]
+                if transform(key, proposed["code.argument"]) in target:
+                    plausible.append(proposed)
+                    break
+    rivals = plausible if len({next(iter(p)) for p in plausible}) > 1 else []
+    actions.sort(key=lambda p: p not in rivals)
     tested = []
     for patch in actions[:budget]:
         outcome = probe(patch)
@@ -183,6 +241,8 @@ def diagnose(case, probe, budget, provider=local):
         rescued = {next(iter(p["patch"])) for p in tested if p["pass"]}
         if len(rescued) > 1:
             return {"status": "ambiguous", "tests": tested, "patch": None}
+        if any(r not in [t["patch"] for t in tested] for r in rivals):
+            continue
         if rescued and any(not t["pass"] and next(iter(t["patch"])) not in rescued for t in tested):
             winner = next(t["patch"] for t in tested if t["pass"])
             return {

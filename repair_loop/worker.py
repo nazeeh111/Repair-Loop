@@ -12,7 +12,7 @@ def main():
     from repair_loop.core import MAX_BYTES, canonical, loads
 
     job = loads(sys.stdin.buffer.read(MAX_BYTES + 1))
-    result = execute(job["request"], job["config"])
+    result = execute(job["request"], job["config"], cache=job["cache"])
     sys.stdout.write(canonical(result))
 
 

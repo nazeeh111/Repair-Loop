@@ -1,0 +1,15 @@
+{
+  "model": "Qwen3-0.6B Q4_K_M",
+  "weights_sha256": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+  "worker_source_revision": "431a250a0852d962624dca1ba36635c0e1d711fa",
+  "worker_source_sha256": "9da9bafce26c1de021d9a6311659548c31584e972ff2e220d97748f1da8c241a",
+  "worker_binary_sha256": "5650181bc0730b672d2429a4cd115dd827296cf8f0cd60c1bbfbdac83705255f",
+  "llama_cpp_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+  "libllama_binary_sha256": "005a5376b162665f54704f59d51063ff9aede3905cc687140c71787d41fac76a",
+  "compiler_flags": ["-O2", "-std=c++17", "-Wall", "-Wextra"],
+  "runtime": ["4096", "3", "0", "system-cache"],
+  "generation_limit": 5,
+  "decoder": "greedy",
+  "hardware": "arm64 macOS CPU",
+  "note": "Binary hashes identify this local build. They can change across toolchains and absolute dynamic library search paths."
+}

@@ -1,0 +1,553 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Controlled Replays for Reversible Repair of Retrieval and Tool Failures},pdfauthor={}}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ok}{\mathbf{1}}
+\newcommand{\baseconfig}{\theta_0}
+\newcommand{\newpagepanel}{\par\newpage}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\makeatletter
+\let\tableinput\@@input
+\makeatother
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Controlled Replays for Reversible Repair\\[4pt]
+of Retrieval and Tool Failures\par}
+\end{center}
+
+\begin{abstract}
+A missing answer can arise before or after a tool call. We study a workbench
+that contrasts small interventions, freezes a proposed change and tests
+it against fresh requests and protected behavior. In 156 constructed
+incidents with 17 legal edits, a weighted history and controlled probes
+yielded 128 durable repairs at a cap of six visible trials. A full-trace
+planning agent obtained 132, a native dataset sweep 131, scripted rules
+122 and a discrete reflective optimizer 116. The planner and the proposed
+method tied on both single-fault families. All four additional planner
+successes came from mixed cases. Reusing an unchanged ranking eliminated
+223 ranking computations without changing any decision. Building the
+history cost more work than the savings from its use in this panel. Two
+separate public library reports illustrate how to test alternative
+explanations on real implementations. Neither these reproductions nor
+the constructed follow-up requests estimate production durability.
+\end{abstract}
+
+\section{A failure with two explanations}
+Two departure boards show no record for the North Pier ferry. The first
+search put an obsolete document ahead of the current timetable. The
+second search found the timetable, but the lookup tool received
+\texttt{NP\%2F12} where it expected \texttt{NP/12}. An operator can
+distinguish these cases by changing one part of the request path at a
+time. Table~\ref{tab:twin} gives the actual responses from the two
+local demonstrations.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Replay on the same question & First board & Second board\\
+\midrule
+Unchanged request & No record & No record\\
+Read the top two results & 07:40 & No record\\
+Decode the argument before lookup & No record & 07:40\\
+\bottomrule
+\end{tabular}
+\caption{The same two interventions yield opposite contrasts. Both tests start
+from the original configuration.}
+\label{tab:twin}
+\end{table}
+
+On each board the successful change also passed two fresh requests, two
+protected requests and a follow-up. An additional request read through
+the new local release pointer returned 21:35. Restoring the previous
+pointer restored the original missing result. This last step distinguishes
+a reproducible reversal from a plausible inverse diff.
+
+Our question is whether the extra effort of collecting these contrasts
+pays for itself. The comparisons below distinguish passing an incident,
+supporting a diagnosis and retaining the fix under a change of requests.
+We also ask what can be learned when the permitted edit set is too small.
+
+\newpagepanel
+\section{From a trace to a locked change}
+
+Let $f_\theta(x)$ return an answer and trace for a request $x$.
+The accepted answer $y$ comes from an operator-owned contract.
+For a set $S$ of requests define
+\begin{equation}
+  P(\theta,S)=\prod_{(x,y)\in S}
+  \ok\{\,\operatorname{answer}(f_\theta(x))=y\,\}.
+  \label{eq:pass}
+\end{equation}
+A missing value has its own type. It cannot match the string
+\texttt{null}. All evaluated groups must be nonempty.
+
+A grant permits a subset of the transformations $\mathcal A$.
+Each replaces one leaf of the configuration. The full menu offers two
+query instructions, one alternative key source, three retrieval depths,
+two tokenizers, two rankers, two page limits and five argument transforms.
+The last group consists of trimming, case conversion in either direction,
+percent decoding and canonicalizing a decimal integer. Every operation
+is implemented by the host. A candidate contains no program to execute.
+
+\block{A local contrast.}
+The controller reproduces a failure on $I=\{(x_0,y_0)\}$, comparing hashes
+of the request, base configuration, output and recorded trace. For edits
+$a,b$ to different fields the elementary contrast is
+\begin{equation}
+ P(\baseconfig,I)=0,\qquad P(a(\baseconfig),I)=1,\qquad
+ P(b(\baseconfig),I)=0 .
+ \label{eq:contrast}
+\end{equation}
+The search promotes field diversity in its ordering. It gives priority to
+competing key-source and key-decoding edits when both can produce a
+record containing the target. Two different fields that both recover the answer
+cause abstention. A budget exhausted without a contrast also yields
+abstention. An unsuccessful alternative does not rule out every other
+field. We therefore audit all one-edit rescues after the decisions are
+locked.
+
+\block{Why partial replay is sound here.}
+Write the lookup as $g_\beta(r_\alpha(x),x)$, with $r$ returning the
+complete ordered index and scores. The downstream operation $g$ applies
+the depth cutoff, argument transformation and paged lookup. With a
+deterministic $r$ and identical $(x,\alpha)$,
+\[
+ g_{\beta'}(r_\alpha(x),x)
+ =g_{\beta'}(r_{\alpha'}(x),x)
+ \quad\text{whenever }\alpha'=\alpha.
+\]
+The cache key covers the complete input, prompt, tokenizer and ranker.
+A prefix computed on a different input cannot satisfy it. The check
+does not justify reuse across changing documents, stochastic generation
+or unobserved service state. Final verification recomputes both versions
+without a cached ranking.
+
+\block{Release rule.}
+For a locked candidate $\hat\theta$, fresh requests $F$, previously passing
+requests $G$ and subsequent requests $L$, define
+\begin{equation}
+ V=P(\baseconfig,G)\,[1-P(\baseconfig,F)]\,
+   P(\hat\theta,I\cup F\cup G),\qquad D=V\,P(\hat\theta,L).
+ \label{eq:durable}
+\end{equation}
+An abstention has $V=D=0$. The application also requires a supported
+contrast, a current evidence binding and an explicit grant before changing
+the local pointer. The comparison scores $D$ for every method, including
+those that propose a patch without claiming a cause.
+
+\newpagepanel
+\section{Test design and access}
+
+The development bank contains 56 constructed incidents across four
+applications. Fourteen failure patterns include a ranking tie, truncation,
+two tokenization errors, two query errors, four transformations of a key,
+incorrect field selection, incomplete pagination and two mixed patterns.
+Development trials stop on the first error for each proposed edit. Only
+development examples contribute to the bank.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrp{2.65in}@{}}
+\toprule
+Partition & Apps & Cases & Day & What changes\\
+\midrule
+Development &4&56&1& Initial JSON and line-based inputs\\
+Later &4&56&31& New identifiers, queries and fixtures\\
+New domains &6&84&32& CSV, SQL and XML source adapters\\
+Transfer &2&16&--& New search and tool engines\\
+\bottomrule
+\end{tabular}
+\caption{Only the last three rows contribute to the primary denominator.
+The day indices represent a constructed chronology.}
+\label{tab:splits}
+\end{table}
+
+The first three rows use a common document lookup engine. Changing
+the serialization cannot establish generalization to a new implementation.
+The separate transfer panel runs a support desk with SQLite FTS5 and a
+relational ticket store, and a collection finder with character alignment
+and page reads from an in-memory ZIP archive. The two applications
+share the edit interface. They have different search behavior, code and
+incident construction. Neither contributes development examples.
+
+\block{Unit of comparison.}
+Each case contains nine requests. A method sees the incident, its expected
+answer, a second public example, and the complete failed execution,
+including ranking, scores, selected documents, arguments and page hits.
+It also has the fixture contents, including all accessible record pages.
+This is strong access. A planner can work backwards from the expected
+value to a document identifier. Real traces often omit that information.
+
+All policies can use the same menu, development bank and visible test
+interface. A call on either public request costs one trial. The caps are
+two and six trials. One candidate is frozen before the controller runs
+the incident, two fresh requests, three protected requests and two
+follow-ups. The verifier runs both versions on all eight requests for each
+submitted candidate. No hidden result is available during search. A second
+public request used during search never counts as a fresh test.
+
+\block{Independence and shifts.}
+The generator verifies that the control fails all target requests and
+passes all protected requests. Request hashes are disjoint across
+partitions. Later requests can introduce additional obsolete results or
+move a record to a later page. Protected requests include literal keys
+for which unconditional normalization loses information. Fourteen
+test incidents have at least one legal edit whose fresh and follow-up
+pass indicators differ. Day labels and synthetic requests do not create
+independent observations of application traffic.
+
+\newpagepanel
+\section{Policies and accounting}
+
+The proposed policy extracts discrete trace features, such as whether
+a matching identifier occurs below the retrieval cutoff, whether the
+requested field is present, and whether a key appears encoded. A local
+rule supplies initial edit ranks $r(a)$. Let $s_{ij}$ be Jaccard similarity
+of the feature sets of incident $i$ and development example $j$. For each
+attempted development edit, $u_j=1$ on a complete pass and $-1/4$
+on a failure. The search tries smaller $\rho$ first.
+\begin{align}
+ w_i(a)&=\sum_{j:\,a_j=a,\ s_{ij}\geq0.45} s_{ij}^{4}\,u_j,\nonumber\\
+ \rho_i(a)&=r(a)-3\min\{2,w_i(a)\}.
+ \label{eq:weight}
+\end{align}
+The policy tests a first choice from each field before returning to
+additional values, subject to the concrete key rivals in Section~2.
+These fixed heuristic coefficients were not estimated on the test cases.
+
+\block{Comparators.}
+The full-trace planner is a symbolic agent. It locates target-bearing
+records, follows keys back to documents, favors spare capacity and
+updates its search after a miss. A script uses a fixed priority list
+conditioned on visible symptoms. The native sweep passes the planner's
+initial ordering to the Langfuse Python SDK's local dataset runner
+with an exact-match evaluator~\cite{lf}. Each proposed edit is evaluated
+on both visible rows. A matched direct implementation repeats the
+same ordering and stop rule without the SDK.
+
+The GEPA-style policy uses failed traces to write a short diagnosis,
+selects a parent on the two-example Pareto frontier and prioritizes
+mutations to implicated fields. Only one field can be changed, so
+mutation can replace the parent's edit. This discrete adaptation has
+no language-model reflector or multi-field crossover. Conclusions about
+it cannot be transferred to the complete GEPA algorithm~\cite{gepa}.
+
+\block{Cost and effort.}
+Let $Q$ count executed requests, $R$ computed rankings, and $T$ individual
+page lookups. For policy $m$ over $n$ incidents we report
+\begin{equation}
+ \widehat p_m=\frac{1}{n}\sum_i D_{im},
+ \qquad K_m(\lambda,\mu)=
+ \frac{\sum_i (Q_{im}+\lambda R_{im}+\mu T_{im})}{\sum_i D_{im}} .
+ \label{eq:cost}
+\end{equation}
+A zero denominator yields no finite estimate. The numerator includes
+controls, failed probes, unsuccessful proposals and verification. The
+default uses $\lambda=\mu=1$. These counts cannot predict prices or
+wall time on other hardware. We also report request counts,
+latency and the number of proposals a reviewer would see. The experiment
+itself makes zero manual edits. It cannot measure human review duration.
+
+\block{Uncertainty.}
+We pair outcomes within an incident and resample whole application
+groups with replacement 10,000 times. Each draw recomputes the
+case-weighted rate difference. Percentile intervals describe variation
+across these 12 groups. Shared templates, few clusters and the selected
+case mix limit population inference~\cite{cluster}.
+
+\newpagepanel
+\section{Results at matched visible trial caps}
+
+There are 3,432 paired policy runs, comprising ten strategies at two
+caps on 156 incidents and two additional controls at the higher cap.
+At six visible trials the proposed method completed 128 repairs
+(82.1\%). The planning agent completed 132 (84.6\%). The agent won four
+pairs and lost none, a difference of $-2.56$ percentage points for the
+proposed policy, with a descriptive cluster interval of $[-4.49,-0.64]$.
+The corresponding difference against the native sweep was $-1.92$
+points $[-4.32,0.69]$. The proposed method gained $3.85$ points
+$[0.62,7.14]$ over the script and $7.69$ points $[2.98,13.19]$ over
+reflective search.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Policy & $D_2$ & $V_6$ & $D_6$ & Refused & Reg. & Probes & $K_6$\\
+\midrule
+\tableinput mainrows.tex
+\bottomrule
+\end{tabular}
+\caption{Counts out of 156. Subscripts denote the trial cap. Refused counts
+abstentions before verification. Reg.\ counts incidents where a submitted
+change breaks at least one protected request. Probes are all visible
+candidate executions, including unsuccessful ones. $K_6$ is work per
+durable repair.}
+\label{tab:primary}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{By failure family} &\multicolumn{3}{c}{By test partition}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Policy & Search & Tool & Mixed & Later & Domains & Transfer\\
+\midrule
+\tableinput splitrows.tex
+\midrule
+Incidents & 68 & 68 & 20 & 56 & 84 & 16\\
+\bottomrule
+\end{tabular}
+\caption{Durable repairs at six trials. The two groups of columns partition
+the same incidents in different ways.}
+\label{tab:families}
+\end{table}
+
+The proposed method and the planner passed exactly the same
+single-family incidents. Together these cover 128 of 136. The entire
+difference came from mixed failures. A test of the proposed workflow on
+the two held implementations alone gives 14 successes for both methods.
+Sixteen trials across two applications leave transfer uncertain. On tool cases alone,
+the weighted and native sweeps both retained 61 repairs, with costs of
+63.56 and 64.77 units per repair respectively.
+
+Increasing the allowance from two to six did not raise the proposed
+method's success count. The extra searches increased work from 7,736
+to 7,853 units. At the lower cap it used 60.44 units per success compared
+with 60.18 for the planning agent. There is no overall efficiency advantage
+against this agent under either cap.
+
+\newpagepanel
+\section{What the ablations identify}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Prior and selection & $V$ & $D$ & Late losses & Work & $K$\\
+\midrule
+\tableinput ablationrows.tex
+\bottomrule
+\end{tabular}
+\caption{Separate interventions on prior use, probing and ranking reuse.
+A direct choice spends no visible trial budget. All submitted changes
+face the same independent checks.}
+\label{tab:ablations}
+\end{table}
+
+\block{Search and experience.}
+Without a bank, probing increased durability from 105 to 110.
+With weighted evidence it increased durability from 120 to 128.
+The interaction on the count scale was $(128-120)-(110-105)=3$.
+Nearest-example selection orders successful prior edits by feature
+overlap plus one tenth of the string similarity of the questions.
+Under the same probe rule, the weighted policy gained five cases and
+lost none against this baseline. That is 3.21 percentage points
+$[1.19,5.36]$. It spent 129 additional work units overall. The change
+in total work and the change in work per success have different signs.
+
+\block{Amortization.}
+The 952 development edits and 56 controls consumed 1,516 requests,
+1,516 rankings and 1,562 lookups. Charging all 4,594 units to the
+weighted policy raises its cost from $7853/128=61.35$ to
+$12447/128=97.24$. Charging the same shared preparation to other bank
+users is appropriate when comparing two cold installations. If a bank
+could serve $b$ identical future panels without changing its utility, the
+cost would be $(7853+4594/b)/128$. This extrapolation ignores drift
+and the cost of replacing invalid observations.
+
+\block{Reusing retrieval work.}
+Recomputing the ranking for every probe took 2,672 rankings. The
+cached policy computed 2,449. All 156 decisions and all locked outcomes
+were identical. The saving was $223/8076=2.76\%$ of counted work.
+The cost ranking is sensitive to the chosen units. At five units per
+ranking and one per lookup, the proposed policy cost 137.88 per
+durable success and the planner 138.24. Interchanging those weights
+gave 146.73 and 145.33. The success difference remains in both
+comparisons.
+
+\block{An attainable ceiling.}
+After selection, enumeration of all $156\times17$ one-edit candidates
+identified 138 incidents with at least one durable edit. Ten mixed
+incidents require both a deeper lookup and a decoded key. The other
+mixed construction makes two routes work initially, then changes
+which route transfers. Abstention protects against a misleading
+attribution but excludes some fixes a less conservative policy can find.
+
+\newpagepanel
+\section{Diagnosis, costs and external checks}
+
+An attribution is unsupported by a local contrast if it lacks either
+a successful test of its proposed edit or a failing test of another
+field on the same incident. A contradiction is a different event,
+measured against the specified field for a labeled fault. There are
+20 mixed cases without a unique injected field. We report claim
+coverage to avoid rewarding methods that never diagnose.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & Claims & Unsup. & Multi. & Review & Median ms & P95 ms\\
+\midrule
+\tableinput costrows.tex
+\bottomrule
+\end{tabular}
+\caption{Six-trial runs. Multi.\ counts claims on incidents with successful
+interventions in multiple fields. Review counts submitted patches.
+Latency includes the in-process verifier, excludes shared setup and
+comes from one interleaved run on an ARM64 host.}
+\label{tab:cost}
+\end{table}
+
+The planner often stops on its first successful test. Its lack of
+negative controls explains its 144 unsupported claims under this
+definition. It made no wrong-field claim on a labeled case. The
+proposed method made 135 claims, all contrasted. One involved
+multiple rescuing fields, despite the observed negative control.
+Across all incidents the exhaustive audit found 11 with multiple
+rescuing fields. A contrast alone cannot establish identification.
+
+The native sweep evaluated 179 distinct proposals on 358 public rows.
+The direct control made the same choices and obtained identical
+answers. The SDK's median time was 12.65 ms compared with 1.34 ms
+for that control. This measures local experiment orchestration with
+tracing disabled. It does not measure a hosted deployment. Background
+model inference and system load make tail latencies especially noisy.
+
+\smallhead{A local language-model preference}
+\input{modelresult}
+
+\smallhead{Interpreting the cost of failure}
+The proposed method used 2,672 requests, 2,449 computed rankings
+and 2,732 tool calls. Its unsuccessful incidents consumed 660 of 7,853
+work units. Dropping them would reduce its reported cost from 61.35
+to 56.20. Candidate regressions were detected before release. The proposed policy also abstained more often than the agent.
+
+\newpagepanel
+\section{Two public issue reproductions}
+
+These tests reproduce reported library behavior on unmodified code.
+The acceptance contracts, alternative changes and follow-up inputs
+are ours. The examples are separate from the injected benchmark and
+from any claim about the prevalence of faults in deployed systems.
+
+\block{A retrieval score of zero.}
+In a reported three-document example, lowercasing the data made
+the query term match two records but all three BM25Okapi scores were
+zero~\cite{issue-search}. Applying case folding once more did not change
+the result. For this corpus the average inverse document frequency
+used in the negative-weight correction vanishes. Replacing the scoring
+variant with BM25Plus gave scores of approximately
+$(1.386,0.693,1.386)$. The application returns every document tied
+at the positive maximum. The second score also increased, so an
+unconditional positive-score filter would accept the wrong set.
+The fix depends on the retrieval contract~\cite{bm}.
+
+\block{A path changed by a tool.}
+A reported behavior of Python's relative URL resolution removes an
+interior empty path component~\cite{issue-tool}. In a local test,
+\texttt{this//double/path} resolved with a single slash. Trimming
+whitespace did not help. Temporarily marking empty interior path
+components before resolution and restoring them in the path afterwards
+preserved the desired result. The example operates on strings only.
+Its contract covers relative references with deliberate empty segments,
+including parent traversal and a fragment~\cite{uri}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Reproduction & Fresh & Protected & Later & Calls & Reverted\\
+\midrule
+Document scores & 2/2 & 2/2 & 1/1 & 16 & Yes\\
+Path construction & 2/2 & 3/3 & 1/1 & 18 & Yes\\
+\bottomrule
+\end{tabular}
+\caption{Freshly executed library calls. The original behavior returned
+on restoring the initial adapter in both tests. The two wrappers are
+case-specific demonstrations outside the 17-edit search space.}
+\end{table}
+
+\section{Limits of release evidence}
+The controller runs a fixed worker in a fresh interpreter and directory
+without inherited credentials. The trusted parent retains the objective
+and grades outputs. An external proposal supplies only indices into
+a bounded menu. This design depends on trusted application code and
+a protected local journal. It offers no containment for arbitrary programs.
+Results are invalidated by a changed grant, input, runtime, prior or
+release epoch. An atomic pointer update checks the current head.
+Rollback appends a new entry and can proceed after a trace is archived.
+
+A trial receipt binds the worker inputs, release and outcome. If execution
+stops, the controller can reuse completed checks only for the original
+experiment. In a single journal, a request disclosed during proposal cannot
+later count as fresh. A new candidate also cannot use the revealed fresh
+or follow-up requests of a different candidate. This rule addresses direct
+reuse. It cannot detect semantic paraphrases or evidence shared outside
+the journal.
+
+\newpagepanel
+\section{Discussion and reproducibility}
+
+Delta debugging isolates failure-inducing differences~\cite{delta}.
+Here the interventions change runtime decisions while keeping the
+request fixed. Prior work on automatic repair distinguishes a patch that
+passes the available tests from one that satisfies the underlying
+contract~\cite{patch}. We operationalize a narrower question using
+fresh requests, protected behavior and a short follow-up horizon.
+Reasoning with actions~\cite{react} motivates an adaptive comparator.
+The planner used here is symbolic. Repository-wide issue resolution
+benchmarks such as SWE-bench~\cite{swe} address a much larger edit space.
+
+The public evidence includes each synthetic request, the control,
+the ordered intervention outcomes, the selected edit, both versions'
+answers and the elapsed time. An independent accounting pass checks
+the complete set of incident--method--budget triples. It recomputes
+every observed output without a cached prefix, checks costs and replays
+decisions. A separate pass enumerates feasible edits after selection.
+The public issue tests record all inputs, intermediate scores and
+reversal checks.
+
+The native sweep used Python 3.13.2 and the Langfuse 5.3.0 local
+experiment runner. OpenTelemetry interchange uses explicit trace
+receipts~\cite{otlp}. Export attempts remain uncertain until a matching
+destination observation is available. Observations marked staging
+or production stay separate from replay checks. Replication on
+independently operated applications, measured reviewer effort and
+a prospective stream of real incidents would be needed to estimate
+deployment value. In these tests,
+controlled probes improved several local baselines and ranking reuse
+saved work, while the strongest planning baseline retained the lead.
+
+\begingroup
+\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{1.4pt}
+\bibitem{lf} Langfuse. \href{https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk}{Experiments via SDK}.
+\href{https://github.com/langfuse/langfuse-python/tree/45e9ccecddb923287b04b00232552bbfbe4d02bd}{Python runner, revision 45e9cce}.
+\bibitem{gepa} L.~A. Agrawal et al. GEPA: Reflective prompt evolution can outperform reinforcement learning. \href{https://arxiv.org/abs/2507.19457v2}{arXiv:2507.19457v2}, 2026.
+\bibitem{cluster} A.~C. Cameron and D.~L. Miller. A practitioner's guide to cluster-robust inference. \href{https://doi.org/10.3368/jhr.50.2.317}{\emph{J. Human Resources} 50(2), 317--372}, 2015.
+\bibitem{qwen} A. Yang et al. Qwen3 technical report. \href{https://arxiv.org/abs/2505.09388}{arXiv:2505.09388}, 2025.
+\bibitem{issue-search} rank\_bm25. \href{https://github.com/dorianbrown/rank_bm25/issues/50}{Issue 50, case-dependent scores}, 2025.
+\bibitem{bm} S. Robertson and H. Zaragoza. The probabilistic relevance framework: BM25 and beyond. \href{https://doi.org/10.1561/1500000019}{\emph{Found. Trends Inf. Retr.} 3(4), 333--389}, 2009.
+\bibitem{issue-tool} CPython. \href{https://github.com/python/cpython/issues/84774}{Issue 84774, relative resolution of double slashes}, 2020.
+\bibitem{uri} T. Berners-Lee, R. Fielding and L. Masinter. Uniform resource identifier (URI): generic syntax. \href{https://www.rfc-editor.org/rfc/rfc3986.html}{RFC 3986}, 2005.
+\bibitem{delta} A. Zeller and R. Hildebrandt. Simplifying and isolating failure-inducing input. \href{https://doi.org/10.1109/32.988498}{\emph{IEEE Trans. Software Eng.} 28(2), 183--200}, 2002.
+\bibitem{patch} Z. Qi, F. Long, S. Achour and M.~C. Rinard. An analysis of patch plausibility and correctness for generate-and-validate patch generation systems. \href{https://doi.org/10.1145/2771783.2771791}{ISSTA, 24--36}, 2015.
+\bibitem{react} S. Yao et al. ReAct: Synergizing reasoning and acting in language models. \href{https://arxiv.org/abs/2210.03629}{arXiv:2210.03629}, 2022.
+\bibitem{swe} C.~E. Jimenez et al. SWE-bench: Can language models resolve real-world GitHub issues? \href{https://arxiv.org/abs/2310.06770}{arXiv:2310.06770}, 2023.
+\bibitem{otlp} OpenTelemetry. \href{https://opentelemetry.io/docs/specs/otlp/}{OpenTelemetry Protocol specification}. OTLP/HTTP and JSON Protobuf encoding.
+\end{thebibliography}
+\endgroup
+\end{document}

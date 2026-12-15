@@ -82,7 +82,8 @@ def diff(base, result):
 
 
 def request(data):
-    fields(data, ("query", "entity", "documents", "pages"), ("synonyms",))
+    fields(data, ("query", "entity", "documents", "pages"), ("synonyms", "backend"))
+    require(data.get("backend", "lookup") in ("lookup", "tickets", "archive"), "unknown backend")
     text(data["query"])
     text(data["entity"], 128)
     if "synonyms" in data:
@@ -156,11 +157,36 @@ def transform(key, code):
     }[code](key)
 
 
-def execute(data, config):
+RANK_INPUTS = ("prompt", "retrieval.tokens", "retrieval.rank")
+
+
+def prefix(data, config, trace):
+    """Freeze only the ranking computed by the trusted controller on the control."""
+    return {
+        "binding": digest([data, [config[k] for k in RANK_INPUTS]]),
+        "ranking": trace["ranking"],
+        "scores": trace["scores"],
+    }
+
+
+def reusable(cache, data, config):
+    return cache is not None and cache["binding"] == digest(
+        [data, [config[k] for k in RANK_INPUTS]]
+    )
+
+
+def execute(data, config, *, cache=None):
     """Plain JSON execution result. The host alone computes grades."""
     request(data)
     configuration(config)
-    order, scores = ranking(data, config)
+    if data.get("backend", "lookup") != "lookup":
+        from .backends import run
+
+        return run(data, config, cache if reusable(cache, data, config) else None)
+    if reusable(cache, data, config):
+        order, scores = cache["ranking"], cache["scores"]
+    else:
+        order, scores = ranking(data, config)
     chosen = order[: config["retrieval.depth"]]
     attempts = []
     answer = None
