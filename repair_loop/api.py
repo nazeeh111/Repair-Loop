@@ -12,9 +12,9 @@ from http import HTTPStatus
 from pathlib import Path
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
-from . import knowledge, observations, telemetry
+from . import knowledge, observations, recordings, telemetry
 from .application import DEFAULT, execute
-from .checks import validate_observation, validate_suite
+from .checks import validate_suite
 from .core import MAX_BYTES, Refusal, canonical, digest, fields, loads, read, require
 from .demo import KINDS, fixtures
 from .ledger import Ledger
@@ -36,7 +36,8 @@ class Project:
     def inputs(self):
         suite = read(self.suite) if isinstance(self.suite, Path) else self.suite
         trace = read(self.trace) if isinstance(self.trace, Path) else self.trace
-        return validate_suite(suite), validate_observation(trace)
+        recordings.validate(trace)
+        return validate_suite(suite), trace
 
     def summary(self):
         head, grant = self.store.snapshot()

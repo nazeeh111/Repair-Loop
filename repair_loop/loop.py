@@ -4,20 +4,20 @@ from __future__ import annotations
 
 import sys
 
-from . import knowledge, planner
+from . import knowledge, planner, recordings
 from .application import apply, diff, execute, prefix, reusable, versions
-from .checks import COHORTS, isolated, receipt, score, validate_observation, validate_suite
+from .checks import COHORTS, isolated, receipt, score, validate_suite
 from .core import canonical, digest, require, revision
 from .ledger import Ledger
 
 
 def binding(suite, trace, head, grant, prior=None):
     validate_suite(suite)
-    validate_observation(trace)
+    observation = recordings.validate(trace, head["environment"])
     require(head["app"] == suite["app"] == grant["app"], "application mismatch")
     require(
-        trace["release"] == head["release"]
-        and trace["request"] == digest(suite["incident"][0]["input"]),
+        observation["release"] == head["release"]
+        and observation["request"] == digest(suite["incident"][0]["input"]),
         "trace mismatch",
     )
     return {
@@ -32,6 +32,7 @@ def binding(suite, trace, head, grant, prior=None):
         "runtime": revision(),
         "interpreter": list(sys.version_info[:3]),
         "trace": digest(trace),
+        "source": trace.get("recording"),
         "environment": "replay",
         "source_environment": head["environment"],
     }
@@ -111,7 +112,8 @@ def investigate(store: Ledger, suite, trace, reply=None, provider=None):
 
     control = test(base, "incident", 0, "control")
     require(not control["pass"], "incident already passes")
-    require({k: control[k] for k in trace} == trace, "recording does not reproduce")
+    observation = recordings.validate(trace)
+    require({k: control[k] for k in observation} == observation, "recording does not reproduce")
     report["control"] = control
 
     def probe(patch):

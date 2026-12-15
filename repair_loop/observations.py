@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-from .checks import grade, validate_observation
+from . import recordings
+from .checks import grade
 from .core import digest, loads, require
 
 
 def record(store, trace, actual, expected):
-    validate_observation(trace)
     head, grant = store.snapshot()
+    source = trace.get("recording") if isinstance(trace, dict) else None
+    trace = recordings.validate(trace, head["environment"])
     require(
         trace["response"] == digest(actual)
         and trace["release"] == head["release"]
@@ -24,6 +26,7 @@ def record(store, trace, actual, expected):
         "environment": grant["environment"],
         "head": head["hash"],
         "source": "operator-observation",
+        "reference": source,
         "trace": trace,
         "expected": digest(expected),
         "pass": grade(expected, actual),

@@ -163,7 +163,11 @@ def spans(data):
                         attrs[a["key"]] = a["value"].get("stringValue")
                     payload = attrs.get("repair.loop", attrs.get(META + KEY))
                     if META + KEY in attrs:
-                        require(payload == attrs[META + KEY], "conflicting observations")
+                        require(
+                            payload == attrs[META + KEY]
+                            or binding_value(payload) == binding_value(attrs[META + KEY]),
+                            "conflicting observations",
+                        )
                     category = attrs.get(
                         "gen_ai.operation.name", attrs.get("langfuse.observation.type", "")
                     )
@@ -187,6 +191,15 @@ def spans(data):
             yield tid, sid, meta.get(KEY), item.get("type", ""), item.get("level") == "ERROR"
 
 
+def binding_value(value):
+    """The SDK serializes metadata values, including pre-serialized JSON strings."""
+    for _ in range(2):
+        if not isinstance(value, str):
+            break
+        value = loads(value)
+    return validate_observation(value)
+
+
 def ingest(data, *, summary=False):
     """Generic imports return counts and hashed identifiers; release needs exact binding."""
     try:
@@ -204,11 +217,7 @@ def ingest(data, *, summary=False):
                 }
                 for tid, sid, payload, kind, error in records
             ]
-        values = [
-            validate_observation(loads(p) if isinstance(p, str) else p)
-            for _, _, p, _, _ in records
-            if p is not None
-        ]
+        values = [binding_value(p) for _, _, p, _, _ in records if p is not None]
         require(len(values) == 1, "expected one bound lookup observation")
         return values[0]
     except (TypeError, AttributeError, KeyError, IndexError, OverflowError):

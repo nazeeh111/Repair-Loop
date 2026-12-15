@@ -27,6 +27,8 @@ Two departure boards return **No record** for the same North Pier question. Repa
 
 **Board A** put an archived listing first. **Board B** sent `NP%2F12` to a tool that expected `NP/12`. Each patch must recover the incident and pass two fresh requests, two protected requests and a follow-up. The demo then reads **21:35** on a new request through the local release pointer, rolls back and confirms that the lookup fails again. Look for `"rolled_back": true` twice. [Three runs with individual checks](evidence/rehearsals.json)
 
+[Start from an existing Langfuse or OTLP failure](docs/recorded-inputs.md)
+
 ## Inspect and decide
 
 ```sh
@@ -64,4 +66,4 @@ At a cap of six public request trials per incident, the weighted method passed e
 
 Work sums requests, computed rankings and page lookups, including unsuccessful attempts. Charging the entire development bank to Repair Loop raises its cost to **97.24** per success on this panel. Reusing a ranking saved 223 ranking computations at identical outcomes. No production cost or reliability claim follows from this replay study.
 
-[Read the methods and limitations](research/README.md) · [Inspect individual events](evidence/README.md) · [Reproduce two public library reports](research/README.md#public-issue-reproductions) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Read the methods and limitations](research/README.md) · [Inspect individual events](evidence/README.md) · [Reproduce two public library reports](research/README.md#public-issue-reproductions) · [Contribute](CONTRIBUTING.md) · [Release history](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party materials](THIRD_PARTY.md)

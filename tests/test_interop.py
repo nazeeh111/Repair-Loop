@@ -44,6 +44,16 @@ class Interop(unittest.TestCase):
         with self.assertRaises(Refusal):
             telemetry.ingest({"resourceSpans": [{}]})
 
+    def test_sdk_metadata_encoding(self):
+        item = telemetry.langfuse(self.trace)
+        metadata = item["observations"][0]["metadata"]
+        for candidate in (self.trace, canonical(self.trace), canonical(canonical(self.trace))):
+            metadata[telemetry.KEY] = candidate
+            self.assertEqual(self.trace, telemetry.ingest(item))
+        metadata[telemetry.KEY] = canonical(canonical(canonical(self.trace)))
+        with self.assertRaises(Refusal):
+            telemetry.ingest(item)
+
     def test_provider_binding(self):
         envelope = proposal(self.store, self.suite, self.trace)
         _, case = prepare(self.store, self.suite, self.trace)

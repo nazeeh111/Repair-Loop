@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import __version__, api, handoff, knowledge, langfuse, observations, telemetry
+from . import __version__, api, handoff, knowledge, langfuse, observations, recordings, telemetry
 from .application import DEFAULT, execute, observe
 from .checks import grade
 from .core import MAX_BYTES, Refusal, loads, read, require
@@ -63,7 +63,8 @@ def arguments():
     p = commands.add_parser(
         "langfuse", help="explicit pull, push or reconciliation with the configured project"
     )
-    p.add_argument("operation", choices=("pull", "push", "reconcile"))
+    p.add_argument("operation", choices=("pull", "bind", "push", "reconcile"))
+    p.add_argument("--span", help="select exactly one observation for binding")
     p.add_argument("reference", help="trace ID, observation file or effect ID, respectively")
     p.add_argument("--summary", action="store_true")
     p = commands.add_parser("codex", help="write a bounded proposal request to stdout")
@@ -96,6 +97,12 @@ def arguments():
     p.add_argument("actual")
     p.add_argument("expected")
     commands.add_parser("observations")
+    p = commands.add_parser(
+        "bind", help="match recorded Langfuse or OTLP input/output against a local snapshot"
+    )
+    p.add_argument("path", type=Path)
+    p.add_argument("--span")
+    p.add_argument("--binary", action="store_true")
     return parser
 
 
@@ -125,6 +132,15 @@ def run(args):
         cfg = read(args.config) if args.config else Ledger(args.state).snapshot()[0]["config"]
         data = read(args.input)
         return observe(data, cfg) if action == "trace" else execute(data, cfg)["output"]
+    if action == "bind":
+        if args.binary:
+            with args.path.open("rb") as f:
+                raw = f.read(MAX_BYTES + 1)
+            require(len(raw) <= MAX_BYTES, "trace too large")
+            data = telemetry.unpack_protobuf(raw)
+        else:
+            data = read(args.path)
+        return recordings.bind(Ledger(args.state), data, args.span)
     if action == "import":
         if args.binary:
             with args.path.open("rb") as f:
@@ -138,14 +154,22 @@ def run(args):
             "langfuse": telemetry.langfuse,
             "protobuf": telemetry.protobuf,
         }
-        return emit[args.format](read(args.path))
+        return emit[args.format](recordings.validate(read(args.path)))
     if action == "langfuse":
         client = langfuse.Client.configured()
         if args.operation == "pull":
             return telemetry.ingest(client.observations(args.reference), summary=args.summary)
         ledger = Ledger(args.state)
+        if args.operation == "bind":
+            return recordings.bind(
+                ledger, client.observations(args.reference, include_io=True), args.span
+            )
         if args.operation == "push":
-            return langfuse.send(ledger, client, read(args.reference))
+            return langfuse.send(
+                ledger,
+                client,
+                recordings.validate(read(args.reference), ledger.snapshot()[0]["environment"]),
+            )
         return langfuse.reconcile(ledger, client, args.reference)
     if action in ("serve", "report"):
         with TemporaryDirectory() as directory:

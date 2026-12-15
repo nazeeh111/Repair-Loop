@@ -65,14 +65,14 @@ class Client:
             if conn:
                 conn.close()
 
-    def observations(self, trace_id):
+    def observations(self, trace_id, *, include_io=False):
         require(
             isinstance(trace_id, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", trace_id),
             "invalid trace ID",
         )
         params = {
             "traceId": trace_id,
-            "fields": "core,basic,metadata",
+            "fields": "core,basic,metadata,io" if include_io else "core,basic,metadata",
             "expandMetadata": telemetry.KEY,
             "limit": 100,
         }

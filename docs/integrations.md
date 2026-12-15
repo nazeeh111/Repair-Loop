@@ -25,6 +25,8 @@ The [OTLP/HTTP JSON](https://opentelemetry.io/docs/specs/otlp/) representation u
 
 For OTLP/protobuf, install the wheel with the `otlp` extra or run `python -m pip install '.[otlp]'` from the repository in a dedicated virtual environment. Use `export TRACE --format protobuf >work/lookup.pb` and `import work/lookup.pb --binary`. The local service accepts JSON and binary OTLP at `/v1/traces` for a single configured project. The server retains at most 128 minimized summaries in memory. Request and test files remain operator-owned. There is no gRPC, collector fan-out or long-term raw span store.
 
+Use [recorded I/O binding](recorded-inputs.md) if an existing observation includes a complete request and its answer but lacks a Repair Loop binding.
+
 ## Langfuse
 
 For offline file interchange, run `export TRACE --format langfuse`. The result is a portable trace with an observation and a binding in `metadata.repair_loop_v1`. Import it with `import FILE`. A v2 observations page with a `data` list also works. Use `--summary` for ordinary observations without a binding.

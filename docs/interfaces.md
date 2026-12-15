@@ -9,6 +9,7 @@ Use `repair-loop --state DIR COMMAND` to choose a workspace. The default is `.re
 | Start a workspace | `init --grant FILE [--config FILE] [--knowledge FILE]` |
 | Lookup or record a minimal trace | `run INPUT` or `trace INPUT`, optionally `--config FILE` |
 | Grade independently | `evaluate ACTUAL_JSON EXPECTED_JSON` |
+| Reconstruct from recorded input and output | `bind FILE [--binary] [--span ID]` or `langfuse bind TRACE_ID [--span ID]` |
 | Import and export | `import PATH [--binary] [--summary]`, `export PATH --format FORMAT` |
 | Langfuse project operations | `langfuse pull TRACE_ID`, `langfuse push FILE`, `langfuse reconcile EFFECT_ID` |
 | Ask a provider | `propose SUITE TRACE` or `codex SUITE TRACE` |
