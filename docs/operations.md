@@ -4,7 +4,7 @@
 
 From the repository root, `./install.sh` places the executable in `.build/bin/`. Use `./install.sh --prefix /path/to/new-directory` for another location. The script copies only the package and local assets. It keeps the absolute path of the selected interpreter. Choose it with `PYTHON=python3.13 ./install.sh`. To upgrade, install to a new prefix, copy a stopped workspace for testing and run the new version on the copy before switching. Existing target files are never overwritten by the installer.
 
-A wheel is also available from the [release](https://github.com/nazeeh111/Repair-Loop/releases/tag/v0.1.0). In a clean virtual environment use `python -m pip install --no-index --no-deps ./repair_loop-0.1.0-py3-none-any.whl`. The core includes no runtime package dependencies. Within a checkout `python3 -m repair_loop` works directly. Examples below use this last form.
+The [release](https://github.com/nazeeh111/Repair-Loop/releases/tag/v0.1.0) includes a wheel in the checkout. In a clean virtual environment use `python -m pip install --no-index --no-deps downloads/v0.1.0/repair_loop-0.1.0-py3-none-any.whl`. The core includes no runtime package dependencies. Within a checkout `python3 -m repair_loop` works directly. Examples below use this last form.
 
 ## Follow one repair by hand
 

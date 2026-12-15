@@ -1,5 +1,9 @@
 # Release checks
 
+## Verify the release files
+
+The [versioned directory](https://github.com/nazeeh111/Repair-Loop/tree/v0.1.0/downloads/v0.1.0) holds six files and a SHA-256 manifest. They are included in the Git tag, so a single checkout supports offline verification. On macOS use `(cd downloads/v0.1.0 && shasum -a 256 -c SHA256SUMS)`. On Linux use `(cd downloads/v0.1.0 && sha256sum -c SHA256SUMS)`. Open the two HTML files locally. They require no running server.
+
 ## From the source checkout
 
 Run from the repository root with CPython 3.11 or newer and SQLite FTS5.

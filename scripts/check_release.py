@@ -33,6 +33,24 @@ def check_text(file, raw):
             fail("Review private-looking material in " + file)
 
 
+def check_downloads(files):
+    """Verify each tracked distribution against its own immutable version manifest."""
+    paths = [ROOT / name for name in files if name.startswith("downloads/")]
+    for directory in sorted({p.parent for p in paths}):
+        items = sorted(p for p in paths if p.parent == directory)
+        manifest = directory / "SHA256SUMS"
+        if manifest not in items or len(items) < 2:
+            fail("Missing distribution checksums")
+        expected = "".join(
+            f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
+            for p in items
+            if p != manifest
+        )
+        if expected != manifest.read_text():
+            fail("Distribution checksum mismatch in " + directory.name)
+        print(f"Checked {len(items) - 1} downloads in {directory.name}")
+
+
 def main():
     files = set(git("ls-files", "--cached", "-z").decode().rstrip("\0").split("\0"))
     for file in sorted(files):
@@ -61,6 +79,7 @@ def main():
                 target = (path.parent / local).resolve().relative_to(ROOT).as_posix()
                 if target not in files:
                     fail("Missing local link " + file + " -> " + ref)
+    check_downloads(files)
     paper = ROOT / "output/pdf"
     archive = paper / "controlled-replay-source.tar.gz"
     sys.path.insert(0, str(ROOT))

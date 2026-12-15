@@ -2,7 +2,7 @@
 
 The [paper](../output/pdf/controlled-replay.pdf) reports a bounded repair problem. The main comparison has 156 constructed incidents. The two public library reports and a local model supplement are separate. No remote model service, Langfuse account or active deployment was used.
 
-[Download the offline study explorer](https://github.com/nazeeh111/Repair-Loop/releases/download/v0.1.0/repair-loop-0.1.0-study.html) to filter by failure type, test set, trial cap and work limit. Select a comparator and an outcome to inspect the two recorded edits and their costs for a specific incident. All data are embedded. For example, start at six trials and 74 units and choose **Only the other method** with the full-trace agent. All four incidents have competing routes to the target. Open **Diagnosis, regressions and review effort** for the original runs' claim coverage, unsupported claims, protected failures, review volume and median latency.
+[Download the offline study explorer](https://github.com/nazeeh111/Repair-Loop/raw/refs/tags/v0.1.0/downloads/v0.1.0/repair-loop-0.1.0-study.html) to filter by failure type, test set, trial cap and work limit. Select a comparator and an outcome to inspect the two recorded edits and their costs for a specific incident. All data are embedded. For example, start at six trials and 74 units and choose **Only the other method** with the full-trace agent. All four incidents have competing routes to the target. Open **Diagnosis, regressions and review effort** for the original runs' claim coverage, unsupported claims, protected failures, review volume and median latency.
 
 ## Check the published results first
 

@@ -37,7 +37,7 @@ Open [the local workbench](http://127.0.0.1:8731) after startup. Select either i
 .build/bin/repair-loop report --demo --out review.html
 ```
 
-[Release files](https://github.com/nazeeh111/Repair-Loop/releases/tag/v0.1.0) include the wheel, a [standalone review of both incidents](https://github.com/nazeeh111/Repair-Loop/releases/download/v0.1.0/repair-loop-0.1.0-review.html), an interactive benchmark, the raw evidence and the paper with its LaTeX source. [Verify an installation](docs/verification.md)
+The [versioned downloads](https://github.com/nazeeh111/Repair-Loop/tree/v0.1.0/downloads/v0.1.0) are also in your checkout under `downloads/v0.1.0/`. Open `repair-loop-0.1.0-review.html` to inspect both incidents without running the service. [Release notes](https://github.com/nazeeh111/Repair-Loop/releases/tag/v0.1.0) · [Verify an installation](docs/verification.md)
 
 ### What the first version covers
 
@@ -60,7 +60,7 @@ At a cap of six public request trials per incident, the weighted method passed e
 | Scripted fixes | 122 | 66.35 |
 | GEPA-style search | 116 | 73.11 |
 
-**[Explore the results offline](https://github.com/nazeeh111/Repair-Loop/releases/download/v0.1.0/repair-loop-0.1.0-study.html)**. Download the HTML file and open it locally. Move the work limit, compare two policies and inspect the edits on cases where their outcomes differed. [How the comparison works](research/README.md#equal-work-and-equal-success)
+**[Explore the results offline](https://github.com/nazeeh111/Repair-Loop/raw/refs/tags/v0.1.0/downloads/v0.1.0/repair-loop-0.1.0-study.html)**. Open `downloads/v0.1.0/repair-loop-0.1.0-study.html` locally. Move the work limit, compare two policies and inspect the edits on cases where their outcomes differed. [How the comparison works](research/README.md#equal-work-and-equal-success)
 
 Work sums requests, computed rankings and page lookups, including unsuccessful attempts. Charging the entire development bank to Repair Loop raises its cost to **97.24** per success on this panel. Reusing a ranking saved 223 ranking computations at identical outcomes. No production cost or reliability claim follows from this replay study.
 
