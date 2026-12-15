@@ -5,17 +5,26 @@ These records contain constructed cases, public examples and local measurements.
 | File | What to inspect |
 | --- | --- |
 | [rehearsals.json](rehearsals.json) | Three runs of both incidents through an installed command. Each has a contrast, locked checks, configuration hashes, a new lookup and restoration |
+| [sdk/retrieval.json](sdk/retrieval.json) and [sdk/tool.json](sdk/tool.json) | Minimized, replayable Langfuse SDK input/output spans in OTLP JSON. Identifiers are replaced and host fields omitted |
+| [review-actions.json](review-actions.json) | Scripted review, release, lost-response recovery and rollback. Counts interface actions on prepared data, without user timing |
+| [controller-all.json](controller-all.json) | All 156 six-trial cases through installed isolated workers. Checked interventions, response pairs and the final pointer after either refusal or restoration |
+| [controller.json](controller.json) | Installed worker checks for a selected durable case per application and family plus three refusals. The sample checks implementation agreement only |
 | [primary/manifest.json](primary/manifest.json) | Source binding, sample size, SDK fingerprint and development work |
 | [primary/cases.jsonl.gz](primary/cases.jsonl.gz) | 156 incident records with full inputs, public rows, hidden groups, source and cause labels |
 | [primary/bank.jsonl.gz](primary/bank.jsonl.gz) | 952 day-one attempts, successful and failed |
 | [development-bank.json](development-bank.json) | A text-free projection of the bank for the operator's optional weighted provider |
 | [primary/trials.jsonl.gz](primary/trials.jsonl.gz) | 3,432 trials including unsuccessful candidates and abstentions |
+| [analysis/repeat-times.jsonl.gz](analysis/repeat-times.jsonl.gz) | One elapsed time per case, method and cap from the independent repeat |
+| [analysis/replication.json](analysis/replication.json) | Counts and timing-independent hashes from the second full run, with both median timings |
 | [analysis/summary.json](analysis/summary.json) | Study digest, attainable count, overall outcomes and paired estimates |
 | [analysis/groups.csv](analysis/groups.csv) | Outcome and cost by cap, family, partition and application |
+| [analysis/work-limits.csv](analysis/work-limits.csv) | Post hoc results at every per-incident work limit from 0 to 74, including exhausted runs and failed work |
 | [analysis/paired.csv](analysis/paired.csv) | Within-incident differences and descriptive whole-application bootstrap intervals |
 | [analysis/enumeration.jsonl.gz](analysis/enumeration.jsonl.gz) | Independent post-selection enumeration of successful fields and durable edits |
 | [model/trials.jsonl.gz](model/trials.jsonl.gz) | Local model's full-trace preferences, usage and follow-up agent actions on 20 cases |
 | [analysis/model-summary.json](analysis/model-summary.json) | Matched results on precisely those 20 cases |
+| [order/reversed.jsonl.gz](order/reversed.jsonl.gz) | The same 20 requests with the edit menu reversed after observing the original choices |
+| [analysis/order.json](analysis/order.json) | First-choice successes, stable letters, stable edits and inference cost in the order check |
 | [public-issues.json](public-issues.json) | Real library reports, controls, wrapper checks and reversions, kept out of the synthetic totals |
 
 ## Read a trial

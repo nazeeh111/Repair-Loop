@@ -1,0 +1,60 @@
+{
+  "actions": [
+    {
+      "tab": "Evidence"
+    },
+    {
+      "tab": "Review"
+    },
+    {
+      "act": "promote"
+    },
+    {
+      "act": "rollback"
+    },
+    {
+      "tab": "History"
+    },
+    {
+      "project": "1"
+    },
+    {
+      "tab": "Evidence"
+    },
+    {
+      "tab": "Review"
+    },
+    {
+      "act": "promote"
+    },
+    {
+      "act": "rollback"
+    },
+    {
+      "tab": "History"
+    }
+  ],
+  "exchanges": 6,
+  "projects": [
+    {
+      "lost_promotion_response": false,
+      "readback": [
+        null,
+        "07:40",
+        null
+      ],
+      "scenario": "retrieval"
+    },
+    {
+      "lost_promotion_response": true,
+      "readback": [
+        null,
+        "07:40",
+        null
+      ],
+      "scenario": "tool"
+    }
+  ],
+  "scope": "Scripted actions on two prechecked demo projects. Excludes preparation and reading time.",
+  "transport": "WSGI in process with JS event handlers on test elements, no browser"
+}

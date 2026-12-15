@@ -1,0 +1,322 @@
+[
+  {
+    "candidate": {
+      "retrieval.depth": 8
+    },
+    "case": "transfer-archive-00",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "tool.pages": 4
+    },
+    "case": "transfer-archive-07",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "retrieval.tokens": "words"
+    },
+    "case": "unseen-auditorium-02",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "code.argument": "integer(key)"
+    },
+    "case": "unseen-auditorium-09",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "retrieval.tokens": "words"
+    },
+    "case": "unseen-campus-02",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "code.argument": "upper(key)"
+    },
+    "case": "unseen-campus-07",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "retrieval.tokens": "words"
+    },
+    "case": "later-harbor-02",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "code.argument": "unquote(key)"
+    },
+    "case": "later-harbor-06",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "retrieval.tokens": "fold"
+    },
+    "case": "unseen-inventory-03",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "code.argument": "integer(key)"
+    },
+    "case": "unseen-inventory-09",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "retrieval.depth": 8
+    },
+    "case": "later-library-00",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "code.argument": "unquote(key)"
+    },
+    "case": "later-library-06",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "prompt": "Search with the question and the supplied synonyms."
+    },
+    "case": "later-museum-04",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "code.argument": "strip(key)"
+    },
+    "case": "later-museum-08",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "prompt": "Search with the question and the supplied synonyms."
+    },
+    "case": "later-parcel-04",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "skill": "Pass the document reference to lookup."
+    },
+    "case": "later-parcel-10",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "prompt": "Search with the named entity."
+    },
+    "case": "unseen-sports-05",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "skill": "Pass the document reference to lookup."
+    },
+    "case": "unseen-sports-10",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "retrieval.tokens": "fold"
+    },
+    "case": "unseen-support-03",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "skill": "Pass the document reference to lookup."
+    },
+    "case": "unseen-support-10",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "prompt": "Search with the question and the supplied synonyms."
+    },
+    "case": "transfer-tickets-03",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "tool.pages": 4
+    },
+    "case": "transfer-tickets-07",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "retrieval.rank": "exact"
+    },
+    "case": "unseen-transit-01",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "code.argument": "strip(key)"
+    },
+    "case": "unseen-transit-08",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": true,
+    "status": "separated",
+    "verdict": "verified",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": {
+      "skill": "Pass the document reference to lookup."
+    },
+    "case": "later-harbor-10",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": false,
+    "status": "separated",
+    "verdict": "keep",
+    "verified_pairs": 8
+  },
+  {
+    "candidate": null,
+    "case": "unseen-campus-13",
+    "initial_version_active": true,
+    "probes": 2,
+    "rolled_back": false,
+    "status": "ambiguous",
+    "verdict": "keep",
+    "verified_pairs": 0
+  },
+  {
+    "candidate": null,
+    "case": "unseen-support-12",
+    "initial_version_active": true,
+    "probes": 6,
+    "rolled_back": false,
+    "status": "insufficient",
+    "verdict": "keep",
+    "verified_pairs": 0
+  }
+]

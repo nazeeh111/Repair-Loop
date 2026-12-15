@@ -31,7 +31,8 @@ incidents with 17 legal edits, a weighted history and controlled probes
 yielded 128 durable repairs at a cap of six visible trials. A full-trace
 planning agent obtained 132, a native dataset sweep 131, scripted rules
 122 and a discrete reflective optimizer 116. The planner and the proposed
-method tied on both single-fault families. All four additional planner
+method tied on both single-fault families, with the planner using less
+work in each. All four additional planner
 successes came from mixed cases. Reusing an unchanged ranking eliminated
 223 ranking computations without changing any decision. Building the
 history cost more work than the savings from its use in this panel. Two
@@ -255,7 +256,10 @@ controls, failed probes, unsuccessful proposals and verification. The
 default uses $\lambda=\mu=1$. These counts cannot predict prices or
 wall time on other hardware. We also report request counts,
 latency and the number of proposals a reviewer would see. The experiment
-itself makes zero manual edits. It cannot measure human review duration.
+itself makes zero manual edits. Separately, a scripted walkthrough
+of the two prepared demonstrations used six tab selections, one change
+of project, two releases and two rollbacks. These eleven actions exclude
+case preparation and cannot measure human review duration.
 
 \block{Uncertainty.}
 We pair outcomes within an incident and resample whole application
@@ -318,7 +322,7 @@ single-family incidents. Together these cover 128 of 136. The entire
 difference came from mixed failures. A test of the proposed workflow on
 the two held implementations alone gives 14 successes for both methods.
 Sixteen trials across two applications leave transfer uncertain. On tool cases alone,
-the weighted and native sweeps both retained 61 repairs, with costs of
+the weighted policy and native sweep both retained 61 repairs at
 63.56 and 64.77 units per repair respectively.
 
 Increasing the allowance from two to six did not raise the proposed
@@ -326,6 +330,70 @@ method's success count. The extra searches increased work from 7,736
 to 7,853 units. At the lower cap it used 60.44 units per success compared
 with 60.18 for the planning agent. There is no overall efficiency advantage
 against this agent under either cap.
+
+\newpagepanel
+\section{How much can each policy finish?}
+
+Two policies with the same trial cap can do different amounts of work.
+A single request may require several lookups. In a post hoc analysis
+we impose a second limit, $b$ work units per incident, on the six-trial
+runs. For a recorded total $C_{im}=Q_{im}+R_{im}+T_{im}$, charge
+\begin{equation}
+ C_{im}(b)=\min(C_{im},b),\qquad
+ D_{im}(b)=D_{im}\,\ok\{C_{im}\le b\}.
+ \label{eq:limit}
+\end{equation}
+The rule stops at the first unaffordable unit. Running out of work
+during verification earns no credit. The original order of proposals
+and checks stays fixed. A strategy that anticipated the limit could
+make different decisions. The development bank is already available.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Policy / limit & 48 & 51 & 54 & 57 & 60 & 63 & 66 & 69 & 72 & 74\\
+\midrule
+\tableinput limitrows.tex
+\bottomrule
+\end{tabular}
+\caption{Durable repairs out of 156 at a common limit per incident.
+The full data cover every integer from zero to 74, the largest charge.
+Weighted only submits its first choice directly to verification.}
+\label{tab:limits}
+\end{table}
+
+At 51 units the weighted method finished 34 repairs for 7,126 units and
+the planner 33 for 7,522. The saving came from mixed cases. Abstaining
+saved 425 units there, while the extra retrieval success cost 29 more
+units. Neither method finished a tool repair at this limit.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Retrieval} & \multicolumn{3}{c}{Tool}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Policy & $D$ & Work & $K$ & $D$ & Work & $K$\\
+\midrule
+\tableinput familyrows.tex
+\bottomrule
+\end{tabular}
+\caption{Each single-fault family has 68 incidents. These are complete
+six-trial runs. Work includes all failures. $K$ is work per durable repair.}
+\label{tab:familycost}
+\end{table}
+
+For either single-fault family, no tested limit gave the weighted
+method more successes than the planner at equal or lower work, or
+equal positive success at lower work. Against the native sweep on
+complete runs, it gained one retrieval repair for 66 fewer units and
+saved 74 units at equal tool success.
+
+Adding probes to the weighted first choice yielded twelve more retrieval
+repairs and no additional tool repairs. For tools, skipping probes saved
+296 units at the expense of the experimental contrast.
 
 \newpagepanel
 \section{What the ablations identify}
@@ -421,9 +489,11 @@ rescuing fields. A contrast alone cannot establish identification.
 The native sweep evaluated 179 distinct proposals on 358 public rows.
 The direct control made the same choices and obtained identical
 answers. The SDK's median time was 12.65 ms compared with 1.34 ms
-for that control. This measures local experiment orchestration with
-tracing disabled. It does not measure a hosted deployment. Background
-model inference and system load make tail latencies especially noisy.
+for that control. A clean repeat matched all decisions and work counts.
+The weighted policy's median changed from 5.36 to 9.84 ms and the native
+median from 12.65 to 613.54 ms. Concurrent inference and host load
+limit any speed claim. Both SDK runs used local data with tracing
+disabled.
 
 \smallhead{A local language-model preference}
 \input{modelresult}
@@ -432,7 +502,7 @@ model inference and system load make tail latencies especially noisy.
 The proposed method used 2,672 requests, 2,449 computed rankings
 and 2,732 tool calls. Its unsuccessful incidents consumed 660 of 7,853
 work units. Dropping them would reduce its reported cost from 61.35
-to 56.20. Candidate regressions were detected before release. The proposed policy also abstained more often than the agent.
+to 56.20. Candidate regressions were detected before release.
 
 \newpagepanel
 \section{Two public issue reproductions}
@@ -496,6 +566,11 @@ later count as fresh. A new candidate also cannot use the revealed fresh
 or follow-up requests of a different candidate. This rule addresses direct
 reuse. It cannot detect semantic paraphrases or evidence shared outside
 the journal.
+
+The installed workers matched all 356 probes and 1,080 pairs of
+responses for the weighted policy at six trials. We activated and
+reversed 128 local repairs. The other 28 cases kept the baseline,
+including seven with a protected regression.
 
 \newpagepanel
 \section{Discussion and reproducibility}

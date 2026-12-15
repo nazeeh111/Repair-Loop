@@ -1,4 +1,4 @@
-"""Regenerate the tables and compile the six-file arXiv source bundle."""
+"""Regenerate the tables and compile the arXiv source bundle."""
 
 from __future__ import annotations
 
@@ -40,6 +40,8 @@ FILES = (
     "ablationrows.tex",
     "costrows.tex",
     "modelresult.tex",
+    "limitrows.tex",
+    "familyrows.tex",
 )
 
 
@@ -97,6 +99,24 @@ def components():
                 f"{float(r['work_per_durable']):.2f}",
             ],
         )
+    with (DATA / "work-limits.csv").open() as f:
+        within = {
+            (r["method"], int(r["limit"])): int(r["durable"])
+            for r in csv.DictReader(f)
+            if r["budget"] == "6" and r["group"] == "all"
+        }
+    for m in (*MAIN, "bank-only"):
+        goals = (48, 51, 54, 57, 60, 63, 66, 69, 72, 74)
+        if within[m, goals[-1]] != int(rows[6, m, "all"]["durable"]):
+            raise ValueError("Stale work-limit analysis")
+        result["limitrows.tex"] += line(m, [within[m, b] for b in goals])
+        fields = []
+        for family in ("retrieval", "tool"):
+            detail = rows[6, m, family]
+            fields.extend(
+                [detail["durable"], detail["work"], f"{float(detail['work_per_durable']):.2f}"]
+            )
+        result["familyrows.tex"] += line(m, fields)
     sample = DATA / "model-summary.json"
     result["modelresult.tex"] = (
         r"A fixed subset contains one retrieval and one tool case per original application. "
@@ -107,14 +127,24 @@ def components():
         data = json.loads(sample.read_text())
         q, a, w = [data["totals"][m]["durable"] for m in ("qwen-agent", "agent", "repair")]
         result["modelresult.tex"] += (
-            f"Of 20 responses, {data['valid_choices']} supplied a parseable edit. "
-            f"The first intervention worked in {data['first_hit']} of 20 cases. "
-            f"The hybrid, unassisted planner and weighted method respectively retained {q}, {a} and {w} repairs. "
-            f"Inference processed {data['prefill_tokens']:,} prompt tokens and generated {data['decode_tokens']} tokens "
-            f"in {data['inference_seconds']:,.1f} seconds, excluding startup. "
-            "The same trial cap applies, with extra inference cost. "
-            "It measures one small model on a subset.\\par\n"
+            f"First-choice successes numbered {data['first_hit']} of 20. "
+            f"The hybrid, unassisted agent and weighted policy retained {q}, {a} and {w} repairs respectively. "
+            f"Inference consumed {data['prefill_tokens']:,} prompt and {data['decode_tokens']} generated tokens "
+            f"in {data['inference_seconds']:,.1f} seconds beyond the matched trial cap, excluding startup. "
         )
+        reverse = DATA / "order.json"
+        if reverse.exists():
+            recorded = json.loads(reverse.read_text())
+            counts = recorded["counts"]
+            if counts["reverse_first_hit"] != 0 or recorded["letters"] != {"A": 20}:
+                raise ValueError("Revisit the menu-order interpretation for these measurements")
+            result["modelresult.tex"] += (
+                "After we reversed the menu in a post hoc check, the model chose the first option "
+                f"on all 20 cases. The selected letter stayed the same {counts['same_letter']} times, "
+                f"but the edit changed {recorded['n'] - counts['same_edit']} times. None of the revised "
+                f"choices worked. This check took a further {recorded['elapsed_s']:,.1f} seconds. "
+            )
+        result["modelresult.tex"] += "\\par\n"
     else:
         result["modelresult.tex"] += "The model record is pending.\\par\n"
     return result

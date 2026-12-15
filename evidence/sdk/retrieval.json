@@ -1,0 +1,31 @@
+{
+  "resourceSpans": [
+    {
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "attributes": [
+                {
+                  "key": "langfuse.observation.input",
+                  "value": {
+                    "stringValue": "{\"query\": \"North Pier ferry departure\", \"entity\": \"North Pier\", \"documents\": [{\"title\": \"North Pier ferry departure\", \"key\": \"OLD%2FSTUB\", \"ref\": \"OLD%2FSTUB\"}, {\"title\": \"North Pier ferry\", \"key\": \"NP/12\", \"ref\": \"NP/12\"}], \"pages\": [{\"NP/12\": \"07:40\"}]}"
+                  }
+                },
+                {
+                  "key": "langfuse.observation.output",
+                  "value": {
+                    "stringValue": "{\"answer\": null}"
+                  }
+                }
+              ],
+              "name": "lookup",
+              "spanId": "c68465fec7849ec9",
+              "traceId": "41b047a4f60f04953d6a7ed2a49af3f9"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

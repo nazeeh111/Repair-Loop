@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 from urllib.parse import unquote
@@ -62,12 +63,17 @@ def main():
                     fail("Missing local link " + file + " -> " + ref)
     paper = ROOT / "output/pdf"
     archive = paper / "controlled-replay-source.tar.gz"
+    sys.path.insert(0, str(ROOT))
+    from paper.build import components
+
+    generated = components()
     with tarfile.open(archive) as source:
         expected = sorted(p.name for p in (ROOT / "paper").glob("*.tex"))
-        if sorted(source.getnames()) != expected:
+        if sorted(source.getnames()) != expected or sorted(generated) != expected:
             fail("Unexpected manuscript archive members")
         for name in expected:
-            if source.extractfile(name).read() != (ROOT / "paper" / name).read_bytes():
+            printed = (ROOT / "paper" / name).read_bytes()
+            if source.extractfile(name).read() != printed or generated[name].encode() != printed:
                 fail("Stale manuscript component " + name)
     refs = "\n".join((ROOT / "paper" / name).read_text() for name in expected)
     if set(re.findall(r"\\cite\{([^}]+)\}", refs)) != set(

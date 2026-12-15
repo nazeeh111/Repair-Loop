@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 264" role="img" aria-labelledby="title description">
+  <title id="title">Two controlled replays of a missing departure</title>
+  <desc id="description">Both boards initially return no record. Reading an extra result restores Board A. Decoding the tool key restores Board B.</desc>
+  <rect x="1" y="1" width="1038" height="262" rx="18" fill="#f3f7f8" stroke="#dce5e9"/>
+  <g fill="none" stroke="#96b3bd" stroke-width="2">
+    <path d="M216 148h18c30 0 12-49 43-49h9M234 148c30 0 12 49 43 49h9"/>
+    <circle cx="216" cy="148" r="4" fill="#f3f7f8"/><circle cx="286" cy="99" r="4" fill="#f3f7f8"/><circle cx="286" cy="197" r="4" fill="#f3f7f8"/>
+    <path stroke="#d8e3e7" stroke-width="1" d="M32 56H1008M308 148h700"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455d67">
+    <text x="32" y="36">Original lookup</text><text x="308" y="36">Change under test</text>
+    <text x="714" y="36" text-anchor="middle">Board A</text><text x="919" y="36" text-anchor="middle">Board B</text>
+    <text x="32" y="138" fill="#162e37" font-size="23" font-weight="bold">North Pier ferry</text>
+    <text x="32" y="169">No record</text>
+    <text x="308" y="94" fill="#162e37" font-size="21" font-weight="bold">Read one more result</text>
+    <text x="308" y="122" font-family="Menlo, monospace" font-size="17">retrieval.depth = 2</text>
+    <rect x="634" y="72" width="160" height="54" rx="8" fill="#d9eeec"/>
+    <path d="M666 99l6 6 12-14" stroke="#076459" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="726" y="107" text-anchor="middle" fill="#075d55" font-size="23" font-weight="bold">07:40</text>
+    <text x="919" y="106" text-anchor="middle" font-size="19">No record</text>
+    <text x="308" y="192" fill="#162e37" font-size="21" font-weight="bold">Decode the tool key</text>
+    <text x="308" y="220" font-family="Menlo, monospace" font-size="17">NP%2F12 → NP/12</text>
+    <text x="714" y="204" text-anchor="middle" font-size="19">No record</text>
+    <rect x="839" y="170" width="160" height="54" rx="8" fill="#d9eeec"/>
+    <path d="M871 197l6 6 12-14" stroke="#076459" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="931" y="205" text-anchor="middle" fill="#075d55" font-size="23" font-weight="bold">07:40</text>
+  </g>
+</svg>

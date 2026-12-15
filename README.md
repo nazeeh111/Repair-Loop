@@ -19,13 +19,9 @@ cd Repair-Loop
 
 Two departure boards return **No record** for the same North Pier question. Repair Loop tests each change against the original request.
 
-| Controlled replay | Board A | Board B |
-| --- | --- | --- |
-| Keep the original configuration | No record | No record |
-| Read a second search result | **07:40** | No record |
-| Decode the tool argument | No record | **07:40** |
+![Reading another result recovers the 07:40 departure on Board A. Decoding the key recovers it on Board B. The other change fails on each board.](docs/contrast.svg)
 
-**Board A** put an archived listing first. **Board B** sent `NP%2F12` to a tool that expected `NP/12`. Each patch must recover the incident and pass two fresh requests, two protected requests and a follow-up. The demo then reads **21:35** on a new request through the local release pointer, rolls back and confirms that the lookup fails again. Look for `"rolled_back": true` twice. [Three runs with individual checks](evidence/rehearsals.json)
+**Board A** put an archived listing first. **Board B** sent `NP%2F12` to a tool that expected `NP/12`. Each patch must recover the incident and pass two fresh requests, two protected requests and a follow-up. Both changes recover **07:40** on the original request. The demo then reads **21:35** on a new request through the local release pointer, rolls back and confirms that the lookup fails again. Look for `"rolled_back": true` twice. [Three runs with individual checks](evidence/rehearsals.json)
 
 [Start from an existing Langfuse or OTLP failure](docs/recorded-inputs.md)
 
@@ -41,7 +37,7 @@ Open [the local workbench](http://127.0.0.1:8731) after startup. Select either i
 .build/bin/repair-loop report --demo --out review.html
 ```
 
-[Release files](https://github.com/nazeeh111/Repair-Loop/releases/tag/v0.1.0) include the wheel, a standalone report, the paper and the source archive.
+[Release files](https://github.com/nazeeh111/Repair-Loop/releases/tag/v0.1.0) include the wheel, a [standalone review of both incidents](https://github.com/nazeeh111/Repair-Loop/releases/download/v0.1.0/repair-loop-0.1.0-review.html), an interactive benchmark, the raw evidence and the paper with its LaTeX source. [Verify an installation](docs/verification.md)
 
 ### What the first version covers
 
@@ -53,7 +49,7 @@ Open [the local workbench](http://127.0.0.1:8731) after startup. Select either i
 
 ## Did controlled testing help?
 
-At a cap of six public request trials per incident, the weighted method passed every check on **128 of 156** constructed incidents. The strongest full-trace agent passed **132**. The methods tied on the single retrieval and tool families. All four additional agent successes came from mixed cases.
+At a cap of six public request trials per incident, the weighted method passed every check on **128 of 156** constructed incidents. The full-trace symbolic agent passed **132**. Both repaired 67 of 68 retrieval cases and 61 of 68 tool cases. The agent used less work on both families. All four additional agent successes came from mixed cases.
 
 | Policy | Durable repairs | Work per durable repair |
 | --- | ---: | ---: |
@@ -63,6 +59,8 @@ At a cap of six public request trials per incident, the weighted method passed e
 | Nearest example with probes | 123 | 62.80 |
 | Scripted fixes | 122 | 66.35 |
 | GEPA-style search | 116 | 73.11 |
+
+**[Explore the results offline](https://github.com/nazeeh111/Repair-Loop/releases/download/v0.1.0/repair-loop-0.1.0-study.html)**. Download the HTML file and open it locally. Move the work limit, compare two policies and inspect the edits on cases where their outcomes differed. [How the comparison works](research/README.md#equal-work-and-equal-success)
 
 Work sums requests, computed rankings and page lookups, including unsuccessful attempts. Charging the entire development bank to Repair Loop raises its cost to **97.24** per success on this panel. Reusing a ranking saved 223 ranking computations at identical outcomes. No production cost or reliability claim follows from this replay study.
 

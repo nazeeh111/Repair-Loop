@@ -2,9 +2,11 @@
 
 The [paper](../output/pdf/controlled-replay.pdf) reports a bounded repair problem. The main comparison has 156 constructed incidents. The two public library reports and a local model supplement are separate. No remote model service, Langfuse account or active deployment was used.
 
+[Download the offline study explorer](https://github.com/nazeeh111/Repair-Loop/releases/download/v0.1.0/repair-loop-0.1.0-study.html) to filter by failure type, test set, trial cap and work limit. Select a comparator and an outcome to inspect the two recorded edits and their costs for a specific incident. All data are embedded. For example, start at six trials and 74 units and choose **Only the other method** with the full-trace agent. All four incidents have competing routes to the target. Open **Diagnosis, regressions and review effort** for the original runs' claim coverage, unsupported claims, protected failures, review volume and median latency.
+
 ## Check the published results first
 
-From the repository root, use CPython 3.11 or later with SQLite FTS5. Published runs used Python 3.13.2 on ARM64 macOS. The following commands use the standard library. The audit re-executes observed interventions from scratch. The analysis adds enumeration of all one-edit alternatives and paired uncertainty intervals. It can take several minutes.
+From the repository root, use CPython 3.11 or later with SQLite FTS5. Published runs used Python 3.13.2 on ARM64 macOS. The following commands use the standard library. Use `python3 -m research.verify` for a single offline check of all primary and supplementary analyses. It replays the recorded actions, checks repetition timings and installed-controller summaries, grades the public issue records and regenerates the published tables in a temporary directory. The separate commands below leave copies for inspection. The audit re-executes observed interventions from scratch. The analysis adds enumeration of all one-edit alternatives and paired uncertainty intervals. It can take several minutes.
 
 ```sh
 python3 -m research.audit evidence/primary
@@ -14,9 +16,18 @@ cmp work/rebuilt/groups.csv evidence/analysis/groups.csv
 cmp work/rebuilt/paired.csv evidence/analysis/paired.csv
 cmp work/rebuilt/summary.json evidence/analysis/summary.json
 cmp work/rebuilt/model-summary.json evidence/analysis/model-summary.json
+python3 -m research.cost_limits evidence/primary --out work/rebuilt/work-limits.csv
+cmp work/rebuilt/work-limits.csv evidence/analysis/work-limits.csv
 ```
 
 The jobs must cover every incident, policy and budget exactly once. The checker rejects changes to bound source files, cases, development observations, intervention responses, locked checks and accounting. It verifies SDK decision equivalence with the matched direct controller. No network, model download or SDK installation is required for this path. Recorded times are observations. Recomputing the underlying workloads can yield different timing.
+
+Generate and test the explorer from source in an unused path. Python builds the standalone file. Node.js checks all 6,600 work-limit records, grouped totals and paired results against the analysis tables and exercises the control logic.
+
+```sh
+python3 -m research.explorer --out work/comparison.html
+node scripts/check_study.mjs work/comparison.html
+```
 
 ## Run new trials
 
@@ -33,6 +44,8 @@ python3 -m research.analysis work/new-study --out work/new-analysis
 ```
 
 The first invocation deliberately stops after 50 new checkpoints. Repeat the second command after interruption. Each completed trial is written via a flushed temporary file and atomic rename. Keep one writer per output directory. A changed manifest or invalid checkpoint stops reuse. New trials change timing and compressed-file hashes. Compare decisions, outcomes and counts.
+
+To compare your new run directly with the release, run `python3 -m research.replicate work/new-study`. Only the per-trial timing field is excluded from the row comparison. The [repeat run](../evidence/analysis/replication.json) from a [fresh GitHub checkout](https://github.com/nazeeh111/Repair-Loop/commit/146f264d84dc6f58402e4a88c3ecdf490dcc3d66) matched all 3,432 decisions and their recorded work, all 156 case fixtures and all 952 development attempts. The implementation and policy fingerprint is stored in both manifests. The measured median for the weighted method went from 5.36 to 9.84 ms. The local Langfuse sweep went from 12.65 to 613.54 ms. These interleaved, contended timings show large drift. Use the request, ranking and lookup counts to compare the amount of work. Add `--times work/repeat-times.jsonl.gz --out work/replication.json` to retain every new trial time. See the [isolated controller checks](../docs/verification.md#installed-controller-versus-the-study) for an additional implementation check.
 
 ### Access and methods
 
@@ -62,6 +75,28 @@ The primary numerator counts all executed requests, rankings and page lookups on
 
 Intervals use 10,000 paired whole-application bootstrap draws with seed 1776. The number of clusters is small. Intervals are omitted below four clusters. Cases from different domains can still share a fault template. Negative differences in `paired.csv` favor the comparator on success. A negative work difference means the weighted method spent less in total.
 
+## Equal work and equal success
+
+A trial cap limits changed requests. Two such requests can incur different numbers of rankings and page lookups. We therefore also compared the final six-trial decisions at equal success in each single-fault family. Each cell below gives durable repairs out of 68 and the total work per durable repair. All failed attempts are charged. The bank is already available.
+
+| Policy | Retrieval | Tool |
+| --- | ---: | ---: |
+| Weighted with probes | 67 at 55.40 | 61 at 63.56 |
+| Full-trace planning agent | 67 at 53.72 | 61 at 61.18 |
+| Native Langfuse sweep | 66 at 57.24 | 61 at 64.77 |
+| Scripted fixes | 55 at 66.15 | 61 at 61.10 |
+| GEPA-style search | 57 at 66.74 | 53 at 73.91 |
+| Nearest example with probes | 62 at 58.31 | 61 at 63.10 |
+| Weighted choice alone | 55 at 61.29 | 61 at 58.70 |
+
+The planner matched the weighted method on the same single-fault cases at lower cost in both families. On tools, even the scripted order matched the weighted method for less work. Compared with the weighted choice alone, the probes bought 12 more retrieval repairs and no additional tool repairs. They also supplied the opposing outcomes needed to support a local diagnosis. See the [full group results](../evidence/analysis/groups.csv).
+
+A separate **post hoc** check imposes a strict work limit per incident on each frozen sequence of actions. At a limit of `b` units, a run that needed `c` units pays `min(b, c)` and earns a durable success only if it originally passed and `c <= b`. This assumes that work can stop after any unit. The same ceiling applies to each method and each case. The [work-limit table](../evidence/analysis/work-limits.csv) includes every integer from 0 through 74 at both visible trial caps. Each row distinguishes completed failures from exhausted budgets. The decision rules received no new information or retraining.
+
+At six visible trials, Repair Loop finished more repairs than the agent at lower total work only at limits of 50, 51 and 52. The aggregate advantage comes from abstention. At 51, both methods spent 3,468 units on tools with zero completed repairs. The weighted method spent 29 more units to finish one extra retrieval repair and saved 425 units on mixed cases, which neither method could finish at that limit. Total work fell from 7,522 to 7,126. **In each single-fault family considered separately**, no tested limit gave the weighted method more repairs at equal or lower work, or equal positive success at lower work, than the agent.
+
+At six visible trials and 54 units, the planner finished 108 durable repairs and the weighted policy 34. Increasing the ceiling to 57 let the weighted policy finish 104. The jump comes from repeated request structures with the same cost. Use the whole curve when interpreting any chosen threshold. A policy designed to anticipate the ceiling might behave differently.
+
 ## Local model supplement
 
 The 20 cases were selected by digest before inference, one retrieval and one tool incident in each original test domain. The [local Qwen3 0.6B Q4_K_M weights](https://ollama.com/library/qwen3:0.6b) supplied an initial five-token greedy preference. The same adaptive full-trace agent handles follow-up attempts. All prompts are reconstructed from public fixtures, and the raw completions, bindings, latency and token counts are in the [model trial records](../evidence/model/trials.jsonl.gz). No weights are distributed.
@@ -81,6 +116,17 @@ python3 -m research.analysis evidence/primary --model work/new-model --out work/
 `WEIGHTS` must point to a provisioned local GGUF file whose SHA-256 equals `7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa`. The worker runs with a 4,096-token context, three CPU threads, no GPU offload and system prompt prefix reuse. Each prompt is checkpointed independently. A missing preference or incorrect binding is an error. An unparseable completion is recorded and the planner uses its default order. Numerical and timing differences are possible across builds.
 
 The original model selected A 17 times and B three times, with one immediate success. Its hybrid retained 17 durable repairs. The unassisted agent and the weighted method retained 18 each on the identical cases. Prefill and generation totaled 10,976 and 100 tokens respectively. The measured inference time alone was 6,837.25 seconds. [Build provenance](../evidence/model/provenance.json)
+
+### Does menu order matter?
+
+The 17 selections of A motivated a post hoc check. We kept the labels A through Q, reversed the order of the 17 edits they represent and ran the same 20 cases with the same model and decoding settings. The model chose A all 20 times. It repeated 17 letters and zero edits. None of the new first choices recovered the original incident. These data show sensitivity to presentation in this small model and prompt. We did not rerun the planner or use this result to tune the main comparison.
+
+The [second set of completions](../evidence/order/reversed.jsonl.gz) cost 10,976 additional input tokens, 100 generated tokens and 8,905.74 seconds of inference. Rebuild the [paired counts](../evidence/analysis/order.json) from the two recorded streams or supply the worker and weights to repeat inference with resumable per-case checkpoints.
+
+```sh
+python3 -m research.order_check --out evidence/order
+python3 -m research.order_check --worker work/worker/work/bin/sf-gguf --weights "$WEIGHTS" --out work/reversed
+```
 
 ## Public issue reproductions
 

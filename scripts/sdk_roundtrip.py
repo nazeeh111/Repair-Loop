@@ -1,5 +1,7 @@
 """Generate real SDK spans with outbound transport disabled in a disposable process."""
 
+import argparse
+import json
 import os
 import socket
 import sys
@@ -25,7 +27,30 @@ def disabled(*args, **kwargs):
     raise RuntimeError("network operation disabled")
 
 
+def example(message, trace):
+    """Keep the SDK's two synthetic I/O fields, replacing random IDs and removing host data."""
+    (span,) = message["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    names = {"langfuse.observation.input", "langfuse.observation.output"}
+    selected = [a for a in span["attributes"] if a["key"] in names]
+    require(len(selected) == 2 and {a["key"] for a in selected} == names)
+    trace_id, span_id = telemetry.identifiers(trace, "sdk-example")
+    safe = {
+        "name": "lookup",
+        "traceId": trace_id,
+        "spanId": span_id,
+        "attributes": sorted(selected, key=lambda a: a["key"]),
+    }
+    return {"resourceSpans": [{"scopeSpans": [{"spans": [safe]}]}]}
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--examples", type=Path, help="write two minimized OTLP I/O examples to a new folder"
+    )
+    args = parser.parse_args()
+    if args.examples:
+        args.examples.mkdir(parents=True, exist_ok=False)
 
     # This verification program uses in-memory exporters and only synthetic data.
     # Refuse ambient SDK configuration and install a process-local network guard.
@@ -72,8 +97,15 @@ def main():
             binary = encode_spans(exporter.get_finished_spans()).SerializeToString()
             with tempfile.TemporaryDirectory() as temp:
                 store = Ledger.create(temp, DEFAULT, grant)
-                bound = recordings.bind(store, telemetry.unpack_protobuf(binary))
+                message = telemetry.unpack_protobuf(binary)
+                bound = recordings.bind(store, message)
                 require(bound["lookup"] == trace and "North Pier" not in canonical(bound))
+                saved = example(message, trace)
+                require(recordings.bind(store, saved)["lookup"] == trace)
+                if args.examples:
+                    (args.examples / (kind + ".json")).write_text(
+                        json.dumps(saved, indent=2, sort_keys=True) + "\n"
+                    )
                 report = investigate(store, suite, bound)
                 require(report["verdict"] == "verified")
                 release = promote(store, suite, bound, report["id"])

@@ -2,6 +2,17 @@
 
 Use this path when a tracing system captured the complete input and output of a lookup, before you installed Repair Loop. When a span already contains a `repair.loop` or `repair_loop_v1` binding, use [import](integrations.md) directly.
 
+## Try two recorded failures offline
+
+The release includes [an incomplete search](../evidence/sdk/retrieval.json) and [a tool-argument mismatch](../evidence/sdk/tool.json) as OTLP JSON examples. They preserve the two input and output attributes produced from synthetic requests by the Langfuse Python SDK and decoded from its binary spans. Resource fields and timing are omitted. The identifiers are deterministic replacements.
+
+Run `python3 scripts/reproduce.py --recorded` from the checkout. The script installs a local copy in a temporary directory and runs the standard rehearsals. It then builds two separate operator workspaces, binds each captured request and answer, compares all independent checks and diffs with the rehearsal, reads the corrected answer and rolls back. This path needs neither SDK dependencies nor service credentials. To inspect just one example with the [operator workspace](operations.md#follow-one-repair-by-hand) initialized for the tool failure, run the following before promotion.
+
+```sh
+python3 -m repair_loop bind evidence/sdk/tool.json > work/operator/bound.json
+python3 -m repair_loop check work/operator/suite.json work/operator/bound.json
+```
+
 ## What must match
 
 The span's input must have the [request fields](operations.md#bring-a-failing-request) of a supported adapter, including the authorized document snapshot and tool pages. The output must be a string, explicit JSON null or an object containing only `answer`. A missing output is different from a recorded null. If a tool reports null as text, encode the answer in an object to remove ambiguity. For a different upstream schema, adapt the request and response under the application owner's control first.
@@ -36,4 +47,4 @@ When two spans have the required input and output, select one. The controller re
 
 ## Exercise the real SDK offline
 
-In the study environment, `env -i PATH=/usr/bin:/bin .venv-study/bin/python scripts/sdk_roundtrip.py` sends synthetic examples through the Langfuse SDK with an in-memory exporter and an outbound connection guard. The script checks object and pre-encoded metadata, then binds an I/O span and performs a local verification, release readback and rollback.
+In the study environment, `env -i PATH=/usr/bin:/bin .venv-study/bin/python scripts/sdk_roundtrip.py` sends synthetic examples through the Langfuse SDK with an in-memory exporter and an outbound connection guard. The script checks object and pre-encoded metadata, then binds an I/O span and performs a local verification, release readback and rollback. Add `--examples work/regenerated-sdk` to write the minimized examples to a new directory. Compare both files with the [published examples](../evidence/README.md). Other SDK versions can serialize identical application data differently.

@@ -19,9 +19,53 @@ def check(value, reason):
         raise RuntimeError(reason)
 
 
+def check_recording(invoke, parent, reference):
+    """Start from a real SDK's minimized I/O and the operator's own evaluation contract."""
+    kind = reference["scenario"]
+    folder = parent / ("recorded-" + kind)
+    folder.mkdir()
+    prefix = ("--state", folder / "workspace")
+
+    def write(name, document):
+        file = folder / (name + ".json")
+        file.write_text(json.dumps(document))
+        return file
+
+    grant = write("grant", invoke("example", kind, "grant"))
+    suite = write("suite", invoke("example", kind, "suite"))
+    request = write("request", invoke("example", kind, "input"))
+    invoke(*prefix, "init", "--grant", grant)
+    check(invoke(*prefix, "run", request) is None, "recorded control already passes")
+    fixture = ROOT / "evidence" / "sdk" / (kind + ".json")
+    recording = invoke(*prefix, "bind", fixture)
+    check(recording["recording"]["format"] == "otlp", "wrong recording type")
+    bound = write("binding", recording)
+    report = invoke(*prefix, "check", suite, bound)
+    check(report["context"]["source"] == recording["recording"], "lost source binding")
+    check(
+        report["verdict"] == "verified" and report["checks"] == reference["checks"],
+        "recorded checks differ",
+    )
+    check(
+        report["diagnosis"]["patch"] == reference["patch"] and report["diff"] == reference["diff"],
+        "recorded repair differs",
+    )
+    release = invoke(*prefix, "promote", suite, bound, report["id"])
+    check(invoke(*prefix, "run", request) == "07:40", "recorded release failed readback")
+    restored = invoke(*prefix, "rollback", release["hash"])
+    check(
+        restored["release"] == reference["before"] and invoke(*prefix, "run", request) is None,
+        "recorded rollback failed",
+    )
+    print("Bound SDK example", kind, "matched the rehearsal and rolled back", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--recorded", action="store_true", help="also replay both minimized SDK spans"
+    )
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument(
         "--cli",
@@ -128,6 +172,9 @@ def main():
                 f"Replay {attempt + 1}: both contrasts, fresh and protected checks, release and rollback passed",
                 flush=True,
             )
+        if args.recorded:
+            for reference in receipts[:2]:
+                check_recording(invoke, test, reference)
     text = json.dumps(receipts, indent=2, sort_keys=True) + "\n"
     print("Evidence SHA-256", hashlib.sha256(text.encode()).hexdigest())
     if args.output:

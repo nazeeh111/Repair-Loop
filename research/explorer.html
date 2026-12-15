@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Repair Loop · Benchmark results</title>
+<style>
+/* PLEX */
+:root {--paper:#fcfcfb;--ink:#142832;--muted:#4c616a;--faint:#dce4e4;--coast:#09675f;--pale:#e3f3ee;--warn:#a54a21;--line:#bed0d2}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.5 Plex,system-ui,sans-serif; font-variant-numeric:tabular-nums }
+h1,h2,p,figure {margin:0}
+strong,b,h1,h2 {font-weight:600}
+main,header,footer {width:min(1120px,calc(100% - 72px));margin:auto}
+header { display:flex;align-items:center;gap:14px;padding:23px 0;border-bottom:1px solid var(--line);font-size:16px }
+header svg {color:var(--coast)}
+header span {padding-left:16px;border-left:1px solid var(--line);color:var(--muted);font-size:14px}
+.intro {display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:end;padding:38px 0 31px}
+h1 {font-size:clamp(29px,3.2vw,44px);line-height:1.14;letter-spacing:-.9px}
+h2 {font-size:23px;line-height:1.3;letter-spacing:-.3px}
+.sub,.intro p,footer {color:var(--muted)}
+.intro p {max-width:440px}
+.controls {display:grid;grid-template-columns:1fr 1fr .75fr minmax(230px,1.22fr) auto;gap:20px;align-items:end;padding:19px 0;border-block:1px solid var(--line)}
+label,.label,.grouphead {font-weight:500;font-size:14px}
+label {display:block;margin:0 0 7px}
+select,button {font:inherit;background:white;color:var(--ink);padding:6px 12px;border-radius:5px;border:1px solid #a4b7bc;min-height:38px;cursor:pointer}
+select {width:100%;max-width:100%}
+button:hover,select:hover {background:#f1f6f5}
+:is(button,select,input,summary):focus-visible {outline:3px solid #2680ae;outline-offset:4px}
+#reset {color:var(--coast);font-weight:500}
+label[for=limit] {display:flex;gap:8px;justify-content:space-between}
+output {font-family:PlexMono,monospace;color:var(--coast)}
+input[type=range] {display:block;accent-color:var(--coast);width:100%;height:38px;cursor:pointer;margin:0}
+.section {margin:32px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sub {font-size:14px}
+.table-wrap {overflow-x:auto;padding-bottom:2px}
+table {border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+th {font-weight:500;text-align:inherit}
+th,td {padding:10px 12px;vertical-align:middle;border-bottom:1px solid var(--faint)}
+thead th {color:var(--muted);font-size:13px;white-space:nowrap}
+:is(th,td):first-child {text-align:left}
+#chart tbody tr.active {background:var(--pale)}
+#chart tbody th {min-width:175px}
+#chart tbody td:nth-child(2) {width:39%;min-width:215px}
+.rate {display:grid;grid-template-columns:1fr 72px;align-items:center;gap:12px}
+.rail {display:flex;height:13px;background:#e3e8e9;border-radius:2px;overflow:hidden}
+.rail i {display:block;background:#6b8795}
+.active .rail i {background:var(--coast)}
+.rail em {display:block;margin-left:auto;background:repeating-linear-gradient(125deg,#f8e9dc 0 3px,#d6a483 3px 4px)}
+.rate b {font-size:14px}
+.key {display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);align-items:center;margin-top:10px}
+.key span {display:flex;align-items:center;gap:7px}
+.key i {width:18px;height:10px;background:#6b8795}
+.key .failed {background:#e3e8e9}
+.key .stopped {background:repeating-linear-gradient(125deg,#f8e9dc 0 3px,#d6a483 3px 4px)}
+select.compact {width:auto;max-width:100%;font-size:14px}
+p.note {margin-top:16px;color:var(--muted);max-width:920px}
+.strip {margin:30px 0 0;border-top:1px solid var(--line);padding-top:26px}
+.compare {display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+#pairs {margin-top:15px;display:flex;gap:32px;flex-wrap:wrap}
+#pairs p {display:flex;align-items:baseline;gap:7px;color:var(--muted)}
+#pairs b {font-size:24px;color:var(--ink)}
+#pairs p:first-child b,.win {color:var(--coast)}
+#pairs p:nth-child(2) b,.limit {color:var(--warn)}
+.casecontrols {display:grid;grid-template-columns:220px 1fr;gap:20px;max-width:760px;margin:22px 0}
+#example h3 {margin:0 0 4px;font-size:19px;font-weight:500;overflow-wrap:anywhere}
+#example .sub {margin-bottom:13px}
+#example td:nth-child(2),#example thead th:nth-child(2) {text-align:left}
+#example th {white-space:nowrap}
+#example table {min-width:710px}
+code {font:400 13px/1.45 PlexMono,monospace;overflow-wrap:anywhere}
+details {border-top:1px solid var(--line);padding:18px 0 0;margin:28px 0;color:var(--muted)}
+summary {font-weight:500;cursor:pointer;color:var(--ink)}
+details p {max-width:850px;margin:12px 0}
+footer {margin-top:28px;padding:18px 0 28px;border-top:1px solid var(--line);font-size:13px}
+footer code {font-size:12px}
+[hidden] {display:none!important}
+@media(max-width:950px){
+ .intro {grid-template-columns:1fr;gap:12px}
+ .intro p {max-width:700px}
+ .controls {grid-template-columns:1fr 1fr 1fr}
+ .ceiling {grid-column:1/3}
+}
+@media(max-width:660px){
+ main,header,footer {width:calc(100% - 32px)}
+ .intro {padding:25px 0}
+ .controls {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .ceiling {grid-column:auto}
+ .casecontrols {grid-template-columns:1fr;gap:12px}
+ #pairs {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #pairs p {display:block}
+ #pairs b {display:block}
+ th,td {padding:8px}
+ .section {margin-top:24px}
+ header {padding:15px 0}
+ select {padding-inline:6px}
+}
+@media print { main,header,footer{width:100%} #reset{display:none} .table-wrap {overflow:visible} body,table{font-size:11px} }
+</style>
+<!-- FONT LICENSE -->
+</head>
+<body>
+<header>
+  <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 16h5c7 0 5-10 12-10h5m-4-4 4 4-4 4M9 16c7 0 5 10 12 10a5 5 0 0 0 0-10h-2"/>
+    <circle cx="4" cy="16" r="2" fill="white"/><circle cx="18" cy="16" r="2" fill="white"/>
+  </svg>
+  <strong>Repair Loop</strong><span>Benchmark results</span>
+</header>
+<main>
+  <div class="intro">
+    <h1>Which repairs hold up?</h1>
+    <p>Compare 3,432 runs on 156 constructed failures. A durable repair passes the incident, fresh requests, protected checks and follow-ups.</p>
+  </div>
+  <div class="controls">
+    <div><label for="family">Failure type</label><select id="family">
+      <option value="all">All failures</option><option value="retrieval">Retrieval</option><option value="tool">Tool</option><option value="mixed">Mixed</option>
+    </select></div>
+    <div><label for="split">Test set</label><select id="split">
+      <option value="all">All test sets</option><option value="later">Later incidents</option><option value="unseen">New domains</option><option value="transfer">New engines</option>
+    </select></div>
+    <div><label for="budget">Visible trials</label><select id="budget">
+      <option value="6">Up to 6</option><option value="2">Up to 2</option>
+    </select></div>
+    <div class="ceiling"><label for="limit">Work per case <output id="value" for="limit">74</output></label><input type="range" id="limit" min="0" max="74" step="1" value="74"></div>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <noscript>This comparison needs JavaScript. All counts are also in the public CSV files.</noscript>
+  <div class="section"><h2 id="heading">Durable repairs</h2><span class="sub" id="scope" aria-live="polite"></span></div>
+  <figure>
+    <div class="table-wrap" role="region" aria-label="Method outcomes" tabindex="0">
+      <table id="chart" aria-labelledby="heading"><thead><tr>
+        <th scope="col">Method</th><th scope="col">Durable / cases</th><th scope="col">Failed</th><th scope="col">Exhausted</th><th scope="col">Work</th><th scope="col">Work / repair</th>
+      </tr></thead><tbody id="policies"></tbody></table>
+    </div>
+    <figcaption class="key">
+      <span><i></i>Durable repair</span><span><i class="failed"></i>Finished without repair</span><span><i class="stopped"></i>Work limit reached</span>
+    </figcaption>
+  </figure>
+  <p class="note" id="interpretation"></p>
+  <details>
+    <summary>Diagnosis, regressions and review effort</summary>
+    <p id="quality-note">These measurements use the complete original runs in the selected test set, before the work slider cuts any short. A diagnosis requires a claim about a field. A supported claim needs both a successful edit and a failed rival on another field. A wrong field disagrees with a known injection. An incident counts once if a proposal broke any protected request.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Results before imposing the work limit">
+      <table aria-describedby="quality-note"><thead><tr>
+        <th scope="col">Method</th><th scope="col">Claims</th><th scope="col">Unsupported</th><th scope="col">Wrong field</th><th scope="col">Regressions</th><th scope="col">For review</th><th scope="col">Median ms</th>
+      </tr></thead><tbody id="characteristics"></tbody></table>
+    </div>
+    <p><strong>For review</strong> counts submitted edits, including rejected ones. There were no manual edits in these automated runs. Medians include local verification. A repeat run matched every decision but had different latency under load.</p>
+  </details>
+  <section class="strip" aria-label="Compare two methods">
+    <div class="compare"><h2>Weighted + probes vs.</h2><label for="opponent" hidden>Comparison method</label><select class="compact" id="opponent" aria-label="Comparison method"></select></div>
+    <div id="pairs" aria-live="polite"></div>
+    <div class="casecontrols">
+      <div><label for="outcome">Show cases</label><select id="outcome">
+        <option value="all">All outcomes</option><option value="win">Only weighted + probes</option><option value="loss">Only the other method</option><option value="both">Both succeed</option><option value="neither">Neither succeeds</option>
+      </select></div>
+      <div><label for="incident">Incident</label><select id="incident"></select></div>
+    </div>
+    <div id="example" aria-live="polite"></div>
+  </section>
+  <details>
+    <summary>How to read this comparison</summary>
+    <p>The visible trial cap limits how many changed public requests a method may run. Each attempt consumes one unit per request, computed ranking and page lookup. We also charge the unchanged request and independent verification. Costs include failures. The shared development data took a separate 4,594 units to prepare.</p>
+    <p>The work slider applies a second limit after the original study. It freezes every decision and stops a run at the first unaffordable unit. A partial check earns zero credit. A strategy designed for that limit could act differently. At 74 units every recorded run fits.</p>
+    <p>The comparison uses a symbolic planner with full traces, the native Langfuse dataset runner with tracing disabled, a discrete GEPA-style search and other fixed policies. The full-recomputation and direct-sweep controls are available at six trials. The local language-model study and the two real library reports have separate evidence.</p>
+    <p>The test sets contain 56 later incidents on familiar applications, 84 incidents on new domains of the same engine and 16 on new SQLite and archive engines. The chronology is constructed. These measurements cannot estimate a production bill or reviewer time.</p>
+  </details>
+</main>
+<footer>Offline study · Source trial digest <code id="fingerprint"></code></footer>
+<script id="data" type="application/json">/* DATA */</script>
+<script>/* INTERACTION */</script>
+</body>
+</html>
