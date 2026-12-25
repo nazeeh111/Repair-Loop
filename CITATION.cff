@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Repair-Loop"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Repair-Loop"
+version: "0.1.0"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25342047"
+    description: "Zenodo version DOI: Controlled Replays for Reversible Repair of Retrieval and Tool Failures"
+  - type: doi
+    value: "10.5281/zenodo.25342046"
+    description: "Zenodo concept DOI: Controlled Replays for Reversible Repair of Retrieval and Tool Failures"
